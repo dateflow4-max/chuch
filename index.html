@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ministry Church</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0a;
+  --dim:rgba(0,0,0,.62);
+  --bg:#f3f2ef;
+  --blur:0px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+html::-webkit-scrollbar,body::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 17px/1.55 Manrope,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit}
+#bg,#bgv{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#bg{animation:rise 2s cubic-bezier(.16,1,.3,1) both}
+#bgv{object-fit:cover;filter:grayscale(1);display:none}
+@keyframes rise{from{transform:translateY(45vh);filter:blur(28px);opacity:0}to{transform:none;filter:blur(0);opacity:1}}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));background:rgba(243,242,239,.38)}
+.floor{position:fixed;left:0;right:0;bottom:0;height:30vh;z-index:1;pointer-events:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent);mask-image:linear-gradient(to top,#000 10%,transparent);animation:fl 2.4s ease both}
+@keyframes fl{from{height:80vh}to{height:30vh}}
+main,header,.dock{position:relative;z-index:2}
+
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4));
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.14);
+  border-radius:30px;
+  overflow:hidden;
+}
+.glass::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(110% 60% at 15% -10%,rgba(255,255,255,.9),transparent 55%);
+}
+.glass>*{position:relative}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 20px 0;
+  z-index:20;
+  pointer-events:none;
+}
+.hbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:8px 8px 8px 24px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,255,255,0.72));
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 4px 24px rgba(0,0,0,.08);
+  max-width:1160px;
+  width:100%;
+  margin:0 auto;
+  pointer-events:auto;
+}
+.mark{
+  font:400 24px/1 'Instrument Serif',serif;
+  text-decoration:none;
+  white-space:nowrap;
+  color:var(--ink);
+  min-width:0;
+  flex-shrink:1;
+}
+.hr{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.don{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:999px;
+  background:#E32027;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+  line-height:1;
+  white-space:nowrap;
+  flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(227,32,39,.35);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.don svg{
+  width:18px;
+  height:18px;
+  stroke:#fff;
+  fill:none;
+  stroke-width:2.2;
+  flex-shrink:0;
+}
+.don span{
+  color:#fff;
+  font-weight:600;
+}
+.don:hover{
+  background:#ff2d34;
+  transform:translateY(-1px);
+  box-shadow:0 0 0 1px rgba(255,90,90,.9),0 6px 20px rgba(227,32,39,.5);
+}
+.ib{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(0,0,0,.14);
+  background:rgba(255,255,255,.65);
+  color:var(--ink);
+  cursor:pointer;
+  padding:0;
+  flex-shrink:0;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 #fff;
+  transition:background .25s,box-shadow .25s,color .25s;
+}
+.ib svg{width:20px;height:20px}
+.ib:hover{
+  background:#fff8e6;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,160,30,.8),0 8px 26px rgba(255,150,20,.5);
+}
+
+.btn{
+  font:600 14px Manrope,sans-serif;
+  padding:11px 22px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.14);
+  background:rgba(255,255,255,.6);
+  color:var(--ink);
+  cursor:pointer;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 #fff;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .25s,box-shadow .3s,background .3s;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  background:#fff8e6;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,160,30,.8),0 8px 30px rgba(255,150,20,.55);
+}
+.btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.solid:hover{background:#111;box-shadow:0 0 0 1px rgba(255,175,45,.95),0 8px 34px rgba(255,150,20,.65)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+#hero{height:190vh;padding-top:80px}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.heroname{
+  position:absolute;
+  left:0;
+  right:0;
+  top:22vh;
+  text-align:center;
+  padding:0 20px;
+  will-change:transform,opacity;
+}
+.heroname h1{
+  font:400 clamp(52px,12vw,168px)/.92 'Instrument Serif',serif;
+  margin:0;
+  letter-spacing:-.02em;
+  animation:nm 1.6s .9s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes nm{from{opacity:0;transform:translateY(40px);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+.heroname p{
+  margin:20px auto 0;
+  max-width:none;
+  font-size:clamp(19px,2.4vw,26px);
+  line-height:1.45;
+  color:var(--dim);
+  animation:nm 1.6s 1.3s cubic-bezier(.16,1,.3,1) both;
+}
+.cue{position:absolute;left:50%;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:var(--dim);font-size:14px;animation:nm 1.4s 2s both}
+
+#mods{height:560vh}
+.mod{
+  position:absolute;
+  top:calc(50% + 34px);
+  left:0;
+  right:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.mod.live{pointer-events:auto}
+.strip{
+  width:100%;
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  scroll-snap-type:none;
+  scrollbar-width:none;
+  padding:16px 0;
+  overscroll-behavior-x:none;
+  touch-action:pan-y;
+}
+.strip::before,.strip::after{
+  content:"";
+  flex:1 0 20px;
+}
+.strip::-webkit-scrollbar{display:none}
+
+.card{
+  flex:0 0 auto;
+  width:min(240px,calc((100vh - 250px) * .5625));
+  aspect-ratio:9/16;
+  border-radius:26px;
+  position:relative;
+  scroll-snap-align:start;
+  will-change:transform,opacity;
+  text-decoration:none;
+  color:#fff;
+  background:radial-gradient(90% 55% at 30% 8%,rgba(255,255,255,.5),transparent 60%),linear-gradient(var(--a,160deg),#d6d5d0,#6f6e6a);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:24px 20px;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 44px rgba(0,0,0,.26);
+  overflow:hidden;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .35s;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-4px);
+  box-shadow:0 0 0 1.5px rgba(255,170,40,.95),0 20px 52px rgba(255,150,20,.45);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.52) 48%,rgba(0,0,0,.15) 82%,transparent 100%);
+  z-index:1;
+}
+.card>*{position:relative;z-index:2}
+.card-icon{
+  width:38px;
+  height:38px;
+  margin-bottom:14px;
+  color:#fff;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));
+}
+.card-icon svg{
+  width:100%;
+  height:100%;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+}
+.card-content{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.card-content b{
+  font:400 24px/1.12 'Instrument Serif',serif;
+  display:block;
+  letter-spacing:-.01em;
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+.card-content span{
+  font-size:13.5px;
+  line-height:1.45;
+  opacity:.95;
+  display:block;
+  color:#f2f2ef;
+  text-shadow:0 1px 6px rgba(0,0,0,.65);
+}
+.card img,.card video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1);
+  border-radius:inherit;
+  z-index:0;
+}
+.card>.gl{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  box-shadow:0 0 0 1.5px var(--g1),0 0 26px 3px var(--g2);
+  z-index:3;
+}
+
+@media(max-width:760px){
+  .card{
+    width:min(150px,calc((100vh - 240px) * .5625));
+    border-radius:20px;
+    padding:14px 12px;
+  }
+  .card-icon{width:28px;height:28px;margin-bottom:8px}
+  .card-content b{font-size:18px}
+  .card-content span{font-size:11.5px}
+  .strip{padding:16px 0;gap:14px}
+  .strip::before,.strip::after{flex:0 0 12px}
+  .pop{right:12px;width:calc(100vw - 24px)}
+  .dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  #more{padding:64px 16px 100px}
+  section.blk{margin-bottom:56px}
+  .btn{padding:10px 18px}
+}
+
+#more{
+  background:var(--bg);
+  padding:80px 20px 110px;
+  margin-top:-50vh;
+  position:relative;
+  z-index:3;
+  border-radius:34px 34px 0 0;
+  box-shadow:0 -24px 60px rgba(0,0,0,.14);
+  overflow:hidden;
+}
+.wrap{max-width:1000px;margin:0 auto}
+section.blk{margin-bottom:72px}
+#more h2{font:400 clamp(38px,6vw,72px)/1 'Instrument Serif',serif;margin:0 0 22px}
+#more h3{font:400 28px 'Instrument Serif',serif;margin:0 0 6px}
+#more p{max-width:60ch;color:var(--dim);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px}
+.grid>*{padding:26px}
+.grid p{margin:0}
+.who{width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 24px 'Instrument Serif',serif;margin-bottom:14px}
+blockquote{margin:0;font:400 26px/1.25 'Instrument Serif',serif}
+blockquote cite{display:block;margin-top:14px;font:500 14px Manrope,sans-serif;color:var(--dim);font-style:normal}
+footer{border-top:1px solid rgba(0,0,0,.14);padding-top:28px;color:var(--dim);font-size:14px}
+
+.dock{
+  position:fixed;
+  right:24px;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  z-index:15;
+}
+.pop{
+  position:fixed;
+  right:18px;
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  width:min(360px,calc(100vw - 36px));
+  z-index:16;
+  padding:22px;
+  display:none;
+}
+.pop.open{display:block;animation:pp .35s cubic-bezier(.16,1,.3,1)}
+@keyframes pp{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.pop h3{font:400 26px 'Instrument Serif',serif;margin:0 0 14px;margin-right:42px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(0,0,0,.1)}
+.contact small{display:block;color:var(--dim)}
+#msgs{height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;font-size:15px}
+.m{padding:9px 14px;border-radius:18px;max-width:85%;background:rgba(0,0,0,.06)}
+.m.me{align-self:flex-end;background:var(--ink);color:#fff}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;padding:11px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.8);color:var(--ink);font:inherit;font-size:15px}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.75);font:400 20px/1 Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.wa svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+
+.menu{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  border-radius:0;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 8vw;
+  background:rgba(243,242,239,.82);
+}
+.menu.open{display:flex;animation:pp .35s cubic-bezier(.16,1,.3,1)}
+.menu a{font:400 clamp(30px,6.2vw,62px)/1.12 'Instrument Serif',serif;text-decoration:none;width:fit-content}
+.menu .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:20px}
+.menu a:hover{text-shadow:0 0 30px rgba(255,160,20,.8)}
+
+.rv{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s,box-shadow .35s}
+.grid>.glass:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,170,40,.75),0 20px 50px rgba(255,150,20,.38)}
+.rv.in{opacity:1;transform:none;filter:none}
+.btn.wa{padding:11px 13px}.wa svg{margin-right:0;width:18px;height:18px;vertical-align:-4px}
+.btn.wa:hover,.contact .btn:hover{background:#25d366;border-color:#25d366;color:#fff;box-shadow:0 0 0 1px rgba(37,211,102,.9),0 8px 30px rgba(37,211,102,.6)}
+.btn.donate:hover{background:#e5252a;border-color:#e5252a;color:#fff;box-shadow:0 0 0 1px rgba(255,70,70,.95),0 8px 34px rgba(229,37,42,.65)}
+.av{margin-bottom:auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:#0a0a0a;display:grid;place-items:center;font:400 22px 'Instrument Serif',serif;font-style:normal}
+#more p.big{font:400 clamp(28px,4.4vw,52px)/1.18 'Instrument Serif',serif;color:var(--ink);max-width:22em;margin:0 0 52px}
+.beliefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;border-top:1px solid rgba(0,0,0,.14);padding-top:28px}
+.beliefs p,.rows p{margin:0}
+.rows a{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid rgba(0,0,0,.14);text-decoration:none;position:relative}
+.rows a:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
+.rows h3{font-size:34px;margin:0}
+.rows a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ff9a1f,#ffd23f,transparent);opacity:0;transition:opacity .4s}
+.rows a:hover::after{opacity:1}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:8px}
+.visit div{padding:22px 26px}.visit b{display:block;font:400 28px 'Instrument Serif',serif}.visit span{color:var(--dim)}
+@media(max-width:760px){.rows a{grid-template-columns:1fr;gap:4px}}
+
+.page{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:rgba(243,242,239,.84);
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  overflow:auto;
+  display:none;
+  padding:calc(76px + env(safe-area-inset-top,0px)) 20px 90px;
+}
+.page.open{display:block;animation:pp .4s cubic-bezier(.16,1,.3,1)}
+.back{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:20px;z-index:2}
+.pg{max-width:720px;margin:0 auto}
+.pg .ava{width:120px;height:120px;border-radius:50%;background:linear-gradient(160deg,#cfcec9,#6f6e6a);display:grid;place-items:center;color:#fff;font:400 52px 'Instrument Serif',serif;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.2)}
+.pg h1{font:400 clamp(40px,8vw,72px)/1 'Instrument Serif',serif;margin:0 0 6px}
+.pg .role{color:var(--dim);margin:0 0 28px}
+.pg .lead{font:400 clamp(24px,3.6vw,32px)/1.25 'Instrument Serif',serif;margin:0 0 24px}
+.pg p{max-width:62ch;margin:0 0 16px}
+.pg .btn{margin-top:14px;margin-right:8px}
+.dove{position:fixed;top:0;left:0;width:130px;z-index:4;pointer-events:none;display:none}
+.dove svg{display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.22))}
+.rot{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;height:1.45em;transition:width .7s cubic-bezier(.16,1,.3,1);color:var(--ink);font-weight:600}
+.rot .w{position:absolute;left:0;top:0;white-space:nowrap}
+.pg.wide{max-width:960px}
+.pg h3{font:400 28px 'Instrument Serif',serif;margin:34px 0 8px}
+.pg audio{width:100%;margin:6px 0 10px}
+.list a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(0,0,0,.14);text-decoration:none}
+.list span{color:var(--dim)}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs .btn,.pg .tabs .btn{margin:0}
+.frame{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0a0a0a;box-shadow:0 24px 60px rgba(0,0,0,.25);margin-bottom:18px}
+.frame iframe{width:100%;height:100%;border:0}
+.poster{height:100%;display:grid;place-content:center;gap:8px;text-align:center;padding:24px;color:#fff}
+.poster b{font:400 clamp(26px,4vw,42px) 'Instrument Serif',serif}
+.poster span{opacity:.7;max-width:38ch;margin:0 auto;font-size:15px}
+.pg label{display:block;margin:0 0 18px;font-weight:600;font-size:15px}
+.pg input:not([type=checkbox]),.pg textarea,.pg select{display:block;width:100%;margin-top:8px;padding:13px 16px;border-radius:16px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.8);font:inherit;font-weight:400;color:var(--ink)}
+.pg .chk{display:flex;gap:10px;align-items:center;font-weight:400}.pg .chk input{width:auto;margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.btn.skip{background:transparent;box-shadow:none;color:var(--dim)}
+.beliefs>div{position:relative;padding-bottom:20px}
+.beliefs>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ff9a1f,#ffd23f,transparent);opacity:0;transition:opacity .4s}
+.beliefs>div:hover::after{opacity:1}
+.vx{position:fixed;inset:0;z-index:25;background:rgba(243,242,239,.92);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);opacity:0;pointer-events:none;transition:opacity .42s}
+.vx.on{opacity:1;pointer-events:auto}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.amts .btn{margin:0}
+.dove{width:160px}
+.hint{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .5s}
+.hint.on{opacity:1}
+.hint i{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.4s ease-in-out infinite;margin-top:-4px}
+@keyframes bob{50%{transform:rotate(45deg) translate(4px,4px)}}
+.btn.nx{width:42px;height:42px;padding:0;font-size:24px;line-height:1}
+@media(max-width:760px){
+  header{
+    padding:calc(8px + env(safe-area-inset-top,0px)) 12px 0;
+  }
+  .hbar{
+    padding:5px 5px 5px 16px;
+    gap:8px;
+  }
+  .mark{
+    font-size:clamp(18px,4.5vw,22px);
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .hr{
+    gap:6px;
+    flex-shrink:0;
+  }
+  .don{
+    padding:7px 13px;
+    font-size:13px;
+    gap:5px;
+    flex-shrink:0;
+  }
+  .don svg{
+    width:15px;
+    height:15px;
+  }
+  .ib{
+    width:36px;
+    height:36px;
+    flex-shrink:0;
+  }
+  .ib svg{
+    width:18px;
+    height:18px;
+  }
+  .hint{left:50%;transform:translateX(-50%);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .acts{gap:8px}.acts .btn{font-size:13px;padding:10px 14px}.btn.nx{width:38px;height:38px;padding:0}
+}
+.items>*{display:block;position:relative;padding:22px 0;border-top:1px solid rgba(0,0,0,.14);text-decoration:none}
+.items>*:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
+.items b{font:400 30px/1.1 'Instrument Serif',serif;display:block}
+.items span{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+.items p{margin:8px 0 0;color:var(--dim)}
+a.item::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ff9a1f,#ffd23f,transparent);opacity:0;transition:opacity .4s}
+a.item:hover::after{opacity:1}
+.ban{height:150px;border-radius:26px;margin-bottom:26px;display:grid;place-items:center;background:radial-gradient(90% 120% at 30% 0,rgba(255,255,255,.5),transparent 60%),linear-gradient(150deg,#d6d5d0,#6f6e6a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ban svg{width:96px;height:96px;color:#fff;fill:none;stroke:currentColor;stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pgin{from{opacity:0;transform:translateY(24px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.pg>:not(.items),.pg .items>*{animation:pgin .8s cubic-bezier(.16,1,.3,1) backwards}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<video id="bgv" muted playsinline preload="auto"></video>
+<div class="veil"></div>
+<div class="floor"></div>
+
+<header><div class="hbar" id="hbar">
+  <a class="mark" id="mark" href="#">Ministry Church</a>
+  <div class="hr">
+    <a class="don" href="#/give" aria-label="Donate">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20 9.5c0 6.1-8 11-8 11z"/>
+      </svg>
+      <span>Donate</span>
+    </a>
+    <button class="ib" id="menubtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</div></header>
+
+<main>
+  <section id="hero"><div class="sticky">
+    <div class="heroname" id="name">
+      <h1>Ministry Church</h1>
+      <p>A house built on <span class="rot" id="rot"><span class="w" style="color:#e8590c">faith</span></span>,<br>open to everyone.</p>
+    </div>
+  </div></section>
+
+  <!-- Scroll-driven module card showcase -->
+  <section id="mods"><div class="sticky" id="modstage"></div></section>
+
+  <section id="more"><div class="wrap">
+    <section class="blk">
+      <p class="big">Ministry Church began as a prayer circle in a living room. Today we are a congregation that worships together, serves our neighbours, and raises the next generation in faith.</p>
+      <div class="beliefs">
+        <div><h3>Worship</h3><p>Services rooted in scripture, song, and silence.</p></div>
+        <div><h3>Community</h3><p>Small groups that meet through the week.</p></div>
+        <div><h3>Service</h3><p>Practical help for families in need.</p></div>
+      </div>
+    </section>
+    <section class="blk">
+      <h2>Ministries</h2>
+      <div class="rows">
+        <a href="#/p/ministries"><h3>Children</h3><p>Sunday school and holiday programs.</p></a>
+        <a href="#/p/ministries"><h3>Youth</h3><p>Friday fellowship, mentoring, and sport.</p></a>
+        <a href="#/p/ministries"><h3>Women</h3><p>Prayer, counsel, and enterprise support.</p></a>
+        <a href="#/p/ministries"><h3>Men</h3><p>Fellowship and leadership formation.</p></a>
+        <a href="#/p/ministries"><h3>Outreach</h3><p>Visits, food drives, and school support.</p></a>
+      </div>
+    </section>
+    <section class="blk">
+      <h2>Visit us</h2>
+      <div class="glass visit">
+        <div><b>Sunday service</b><span>9:00 AM</span></div>
+        <div><b>Midweek prayer</b><span>Wednesday, 6:00 PM</span></div>
+        <div><b>Youth fellowship</b><span>Friday, 5:30 PM</span></div>
+      </div>
+    </section>
+    <section class="blk" id="give">
+      <h2>Give</h2>
+      <p>Your gifts support worship, outreach, and the building of our church home.</p>
+      <a class="btn solid donate" href="#/give">Give now</a>
+    </section>
+    <footer>Ministry Church. <a href="#/p/contact">Contact us</a>. Address, phone, and email go here.</footer>
+  </div></section>
+</main>
+
+<div class="pop glass" id="wa">
+  <button class="x" aria-label="Close">&times;</button>
+  <h3>Contact us on WhatsApp</h3>
+  <div class="contact"><span>Head Priest<small>Pastoral care and meetings</small></span><a class="btn solid" href="https://wa.me/256700000001" target="_blank" rel="noopener">Chat</a></div>
+  <div class="contact"><span>Church office<small>Any other question</small></span><a class="btn solid" href="https://wa.me/256700000002" target="_blank" rel="noopener">Chat</a></div>
+</div>
+
+<div class="pop glass" id="ai">
+  <button class="x" aria-label="Close">&times;</button>
+  <h3>Ask the church</h3>
+  <div id="msgs"><div class="m">Hi, ask me about service times, giving, or how to reach the priest.</div></div>
+  <div class="row">
+    <input id="q" placeholder="Type your question" aria-label="Your question">
+    <button class="btn solid" id="send">Send</button>
+  </div>
+</div>
+
+<div class="hint" id="hint"><i></i></div>
+<div class="vx" id="veilx"></div>
+
+<div class="dock">
+  <button class="btn" data-pop="ai">Ask</button>
+  <button class="btn wa" data-pop="wa" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/>
+      <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>
+    </svg>
+  </button>
+</div>
+
+<nav class="menu glass" id="menu" aria-label="Menu">
+  <button class="x" aria-label="Close menu">&times;</button>
+  <a href="#">Home</a>
+  <a href="#/p/what-we-do">What we do</a>
+  <a href="#/p/sermons">Sermons</a>
+  <a href="#/p/members">Members</a>
+  <a href="#/live">Watch live</a>
+  <a href="#/prayer">Prayer request</a>
+  <a href="#/p/events">Events</a>
+  <a href="#/give">Give</a>
+  <a href="#" data-pop="wa">Contact</a>
+</nav>
+
+<form name="prayer" data-netlify="true" hidden><input name="name"><textarea name="request"></textarea><input name="private"></form>
+<div class="page" id="page" role="dialog" aria-modal="true"><button class="btn back" id="back">Back</button><div class="pg" id="pg"></div></div>
+<div class="dove" id="dove" aria-hidden="true"><svg viewBox="0 0 200 130" width="160" height="104">
+<g transform="translate(108,62) scale(.92)"><path d="M0 0 C-4 -26 14 -52 44 -70 C52 -73 61 -70 67 -64 C63 -60 59 -58 57 -56 C65 -52 71 -48 73 -42 C67 -42 61 -40 57 -38 C63 -32 65 -26 63 -20 C55 -24 47 -20 41 -14 C35 -6 21 6 0 0 Z" fill="#e4e4e1" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-6;62;-6" dur=".7s" begin="0.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></path></g>
+<path d="M124 64 C142 60 162 52 176 42 C173 55 171 64 178 76 C162 74 142 74 124 72 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M150 62 L171 55 M150 68 L173 66" stroke="#0a0a0a" stroke-opacity=".35" stroke-width="1"/>
+<path d="M44 58 C44 47 53 41 63 44 C76 47 94 51 114 57 C126 61 134 65 134 69 C120 77 98 79 80 75 C62 72 44 69 44 58 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M44 53 L29 57 L45 60 Z" fill="#555"/><circle cx="52" cy="52" r="1.6" fill="#0a0a0a"/>
+<path d="M30 57 C22 60 14 61 6 58" stroke="#2b8a3e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="17" cy="57" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(-25 17 57)"/><ellipse cx="11" cy="62" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(25 11 62)"/><ellipse cx="23" cy="63" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(35 23 63)"/>
+<g transform="translate(100,64)"><path d="M0 0 C-4 -26 14 -52 44 -70 C52 -73 61 -70 67 -64 C63 -60 59 -58 57 -56 C65 -52 71 -48 73 -42 C67 -42 61 -40 57 -38 C63 -32 65 -26 63 -20 C55 -24 47 -20 41 -14 C35 -6 21 6 0 0 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-6;62;-6" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></path></g>
+</svg></div>
+
+<script>
+const VIDEO_SRC = '';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash && !location.hash.startsWith('#/')) {
+  history.replaceState(null, '', location.pathname);
+}
+scrollTo(0, 0);
+
+const $ = s => document.querySelector(s);
+const cv = $('#bg'), ctx = cv.getContext('2d'), vid = $('#bgv');
+const clamp = x => Math.min(1, Math.max(0, x)), ease = t => 1 - Math.pow(1 - t, 3);
+let W, H; function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', size); size();
+if (VIDEO_SRC) { vid.src = VIDEO_SRC; vid.style.display = 'block'; cv.style.display = 'none'; }
+const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+
+function draw(t){
+  ctx.fillStyle = '#f3f2ef'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H * (0.62 - t * 0.2), R = Math.max(W, H);
+  for (let i = 0; i < 46; i++) {
+    const r = ((i / 46 + t * 0.5) % 1) * R * 0.9;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7);
+    ctx.strokeStyle = 'rgba(0,0,0,' + (1 - r / (R * 0.9)) * 0.3 + ')'; ctx.lineWidth = i % 5 ? 1 : 3; ctx.stroke();
+  }
+}
+
+const LEADERS = [
+ {n:'Rev. Samuel Kiwanuka',r:'Head Priest',l:'Leads our worship and walks with families through every season of life.',b:['Rev. Samuel has served Ministry Church since its early years. He preaches on Sundays and is available for counsel, home visits, and prayer.','Add his training, years of service, and a personal word to the congregation here.']},
+ {n:'Rev. Grace Namubiru',r:'Assistant Priest',l:'Oversees our ministries and teaches in the weekly Bible study.',b:['Rev. Grace works closely with the children, youth, and women\'s ministries and helps new members find their place.','Add her background and a short message here.']},
+ {n:'Mr. David Ssekandi',r:'Church Council Chair',l:'Guides the church\'s projects, finances, and welfare work.',b:['David chairs the council that plans and oversees the church\'s building project and support for families in need.','Add his story and how members can reach him here.']}
+];
+const STORIES = [
+ {n:'Sarah Nakato',d:'Member since 2018',q:'I only came in to get out of the rain.',b:['I had moved to Kampala for work and knew nobody. One rainy Wednesday I was waiting for a taxi near the church and the door was open, so I stepped inside. A prayer meeting had just started. Nobody asked who I was. Mama Ruth simply moved her bag and made space on the bench.','I have been here since. The women\'s group helped me find a room when my landlord sold the plot, and last year I began teaching the Sunday school class. I came in out of the rain, and I stayed because someone moved a bag.']},
+ {n:'Joseph Mukasa',d:'Father of two',q:'When I lost my job, the men came with food before I asked.',b:['I was laid off in March and told no one for two weeks. On the third Saturday three men from the fellowship were at my gate with maize flour, beans, and a bag of rice. I had not said a word to them.','One of them knew a supplier who needed a driver. I started the next month. I still do not know how they found out, and I have never forgotten how they did it.']},
+ {n:'Esther Achieng',d:'Youth fellowship',q:'Fellowship is where I first read the Bible for myself.',b:['I grew up going to church because my family did. At youth fellowship the leader handed each of us a Bible and said, read it and tell us what you think. Nobody had ever asked me that.','I argued about Ruth for a whole evening. Now I help lead the group, and I ask the new ones the same question.']}
+];
+const CHURCH = {
+  ytChannelId: '',
+  ytUrl: 'https://www.youtube.com/@yourchurch',
+  tiktokUrl: 'https://www.tiktok.com/@yourchurch'
+};
+const SERMONS = [
+ {n:'Walking in faith',sp:'Rev. Samuel Kiwanuka',m:'32 min',s:'On trusting God when the road ahead is unclear.',src:''},
+ {n:'Grace that stays',sp:'Rev. Grace Namubiru',m:'28 min',s:'A short series on forgiveness, part one.',src:''},
+ {n:'Rooted',sp:'Rev. Samuel Kiwanuka',m:'35 min',s:'Building a life on the right foundation.',src:''},
+ {n:'Hope in hard times',sp:'Rev. Grace Namubiru',m:'24 min',s:'A message for families under pressure.',src:''}
+];
+const WA = 'https://wa.me/256700000001';
+const ICONS = {
+ cross:'M12 3v18M6 9h12', notes:'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+ pray:'M12 21V9M12 9c-2.5-3.5-6-3-6 .5V15c0 3 3 6 6 6M12 9c2.5-3.5 6-3 6 .5V15c0 3-3 6-6 6', basket:'M3 11h18l-2 9H5zM8 11a4 4 0 0 1 8 0M10 15v2M14 15v2',
+ star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM12 7v6M9.5 9.5h5',
+ heart:'M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20 9.5c0 6.1-8 11-8 11z', sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+ person:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4.5 3.5-7.5 8-7.5s8 3 8 7.5', people:'M8 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM16 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM2 21c0-3.5 2.7-6 6-6s6 2.5 6 6M10 21c0-3.5 2.7-6 6-6s6 2.5 6 6',
+ live:'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.5 7.5a6 6 0 0 0 0 9M16.5 7.5a6 6 0 0 1 0 9M4.5 4.5a10 10 0 0 0 0 15M19.5 4.5a10 10 0 0 1 0 15', video:'M3 6h18v12H3zM10 9v6l5-3z',
+ quote:'M7 7h4v4c0 3-1 5-4 6M15 7h4v4c0 3-1 5-4 6', speech:'M4 5h16v11H9l-5 4z', candle:'M12 2c2 2.5 2 4 0 6-2-2-2-3.5 0-6zM9 10h6v11H9z', tent:'M3 20L12 4l9 16zM12 20v-7'
+};
+
+const CARD_PHOTOS = {
+  'Sunday worship': 'https://images.unsplash.com/photo-1510936421592-12965440683a?auto=format&fit=crop&w=800&q=80',
+  'Prayer': 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
+  'Outreach': 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
+  'Children': 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80',
+  'Walking in faith': 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+  'Grace that stays': 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+  'Rooted': 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+  'Hope in hard times': 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80',
+  'Rev. Samuel Kiwanuka': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+  'Rev. Grace Namubiru': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+  'Mr. David Ssekandi': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+  'Grace Namuli': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+  'Peter Okello': 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80',
+  'Ruth Atim': 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80',
+  'Samuel Kato': 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80',
+  'Live now': 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+  'Church videos': 'https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&fit=crop&w=800&q=80',
+  'TikTok': 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80',
+  'YouTube': 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+  'Sarah Nakato': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+  'Joseph Mukasa': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
+  'Esther Achieng': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+  'Send a request': 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',
+  'Midweek prayer': 'https://images.unsplash.com/photo-1508873696983-2df5c92063c7?auto=format&fit=crop&w=800&q=80',
+  'Talk to a priest': 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80',
+  'Youth camp': 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80',
+  'Harvest Sunday': 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
+  'Family day': 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
+  'Prayer week': 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80'
+};
+
+const ICON_BY = {'Sunday worship':'notes','Prayer':'pray','Outreach':'basket','Children':'star','Walking in faith':'book','Grace that stays':'heart','Rooted':'cross','Hope in hard times':'sun',
+ 'Rev. Samuel Kiwanuka':'person','Rev. Grace Namubiru':'person','Mr. David Ssekandi':'person','Grace Namuli':'notes','Peter Okello':'person','Ruth Atim':'person','Samuel Kato':'people',
+ 'Live now':'live','Church videos':'video','TikTok':'notes','YouTube':'video','Sarah Nakato':'quote','Joseph Mukasa':'quote','Esther Achieng':'quote',
+ 'Send a request':'pray','Midweek prayer':'candle','Talk to a priest':'speech','Youth camp':'tent','Harvest Sunday':'basket','Family day':'people','Prayer week':'candle'};
+const icon = t => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="' + (ICONS[ICON_BY[t]] || ICONS.cross) + '"/></svg>';
+const MODS = [
+ {t:'What we do',href:'#/p/what-we-do',a:'Learn about our work',c:[['Sunday worship','Songs, scripture, and a message for the week.'],['Prayer','Midweek prayer for you and your family.'],['Outreach','Food drives and school support.'],['Children','Sunday school and holiday programs.']]},
+ {t:'Sermons',k:'audio',href:'#/p/sermons',a:'View all sermons',c:SERMONS.map(x => [x.n, 'Listen. ' + x.sp])},
+ {t:'Leadership',k:'leader',href:'#/p/leadership',a:'Meet our leaders',c:LEADERS.map(x => [x.n, x.r])},
+ {t:'Members',href:'#/p/members',a:'Meet all members',c:[['Grace Namuli','Choir leader'],['Peter Okello','Head usher'],['Ruth Atim','Youth leader'],['Samuel Kato','Church elder']]},
+ {t:'Watch',href:'#/live',a:'Watch live',c:[['Live now','Join the service as it happens.',0,'#/live'],['Church videos','Recent services and events.',0,'#/videos'],['TikTok','Short clips from the church.',0,CHURCH.tiktokUrl],['YouTube','Our full channel.',0,CHURCH.ytUrl]]},
+ {t:'Stories',k:'story',href:'#/p/stories',a:'More stories',c:STORIES.map(x => [x.n, x.q, 1])},
+ {t:'Prayer',href:'#/prayer',a:'Send a prayer request',c:[['Send a request','Tell us what to pray for.',0,'#/prayer'],['Midweek prayer','Wednesdays at 6:00 PM.',0,'#/p/events'],['Talk to a priest','Message the head priest on WhatsApp.',0,WA]]},
+ {t:'Events',href:'#/p/events',a:'See all events',c:[['Youth camp','Three days of fellowship and sport.'],['Harvest Sunday','Give thanks together.'],['Family day','Games, food, and prayer.'],['Prayer week','Morning prayer, all week.']]}
+];
+
+MODS.forEach(m => {
+  const a = document.createElement('article'); a.className = 'mod';
+  a.innerHTML = '<div class="strip">' + m.c.map((c, i) => {
+    const h = c[3] || (m.k ? '#/' + m.k + '/' + i : m.href), ext = /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+    const photoUrl = CARD_PHOTOS[c[0]] || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
+    return '<a class="card" href="' + h + '"' + ext + ' style="--a:' + (145 + (i * 19) % 50) + 'deg">' +
+      '<img src="' + photoUrl + '" alt="' + c[0] + '" loading="lazy">' +
+      '<div class="card-icon">' + icon(c[0]) + '</div>' +
+      (c[2] ? '<i class="av">' + c[0][0] + '</i>' : '') +
+      '<div class="card-content"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>' +
+      '<i class="gl"></i></a>';
+  }).join('') + '</div>' +
+  '<div class="acts"><button class="btn nx" type="button" aria-label="More cards">&rsaquo;</button><a class="btn" href="' + m.href + '">' + m.a + '</a><button class="btn skip" type="button">Skip scroll</button></div>';
+  $('#modstage').append(a);
+});
+
+function sizeMods(){
+  $('#mods').style.height = MODS.length * 100 + 'vh';
+  document.querySelectorAll('.mod').forEach(m => {
+    const x = m.querySelector('.strip');
+    const nx = m.querySelector('.nx');
+    if (nx && x) nx.style.display = x.scrollWidth > x.clientWidth + 4 ? '' : 'none';
+  });
+}
+let lw = innerWidth; sizeMods();
+addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; sizeMods(); } });
+if (document.fonts) document.fonts.ready.then(sizeMods);
+addEventListener('load', sizeMods);
+
+const GL = [[255,190,80],[90,170,255],[255,115,135],[105,210,140],[255,125,90],[255,214,80],[70,205,190],[255,150,70]];
+const panels = [...document.querySelectorAll('.mod')], N = panels.length, cards = panels.map(p => [...p.querySelectorAll('.card')]);
+let introDone = false; setTimeout(() => { introDone = true; }, 2600);
+panels.forEach((p, i) => {
+  const c = GL[i % GL.length].join(',');
+  p.style.setProperty('--g1', 'rgba(' + c + ',.95)');
+  p.style.setProperty('--g2', 'rgba(' + c + ',.7)');
+});
+const glows = cards.map(row => row.map(c => c.querySelector('.gl')));
+let heroEnd = 0, modsH = 0;
+const measure = () => { const mm = $('#mods'); heroEnd = mm.offsetTop; modsH = mm.offsetHeight; };
+measure();
+addEventListener('load', measure);
+addEventListener('resize', () => setTimeout(measure, 60));
+if (document.fonts) document.fonts.ready.then(measure);
+
+let cur = 0;
+(function render(){
+  const vh = innerHeight, h = clamp(scrollY / Math.max(1, heroEnd - vh)), m = clamp((scrollY - heroEnd) / Math.max(1, modsH - vh));
+  cur += (h * 0.55 + m * 0.45 - cur) * 0.12;
+  if (VIDEO_SRC && vid.duration) vid.currentTime = cur * vid.duration; else draw(cur);
+  const hn = $('#name');
+  hn.style.opacity = 1 - clamp((h - 0.25) / 0.3);
+  hn.style.visibility = h > 0.6 ? 'hidden' : 'visible';
+  hn.style.transform = 'translateY(' + (-h * 40) + 'vh)';
+  document.documentElement.style.setProperty('--blur', (clamp(m * 14) * 26) + 'px');
+  const a = clamp(m) * N, WW = 0.36, S = t => t * t * (3 - 2 * t), T = b => clamp((a - b + WW) / (2 * WW));
+  panels.forEach((p, i) => {
+    const et = i === 0 ? clamp(a / 0.5) : T(i), xt = i === N - 1 ? clamp((a - (N - 0.5)) / 0.5) : T(i + 1);
+    const vis = et > 0.001 && xt < 0.999;
+    p.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    const e = S(et), x = S(xt);
+    const yy = (1 - e) * 85 - Math.sin(Math.PI * x) * 7 - x * 2 + (i + 0.5 - a) * 8;
+    p.style.transform = 'translate3d(0,calc(-50% + ' + yy + 'vh),0) scale(' + (1 - 0.1 * x) + ')';
+    p.style.opacity = x < 0.6 ? 1 - 0.7 * x : 1.45 * (1 - x);
+    const bl = (1 - e) * 7 + x * 7;
+    p.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(1) + 'px)' : 'none';
+    p.classList.toggle('live', et > 0.9 && xt < 0.1);
+    cards[i].forEach((c, j) => {
+      const k = S(clamp(e * 1.5 - j * 0.18));
+      c.style.opacity = 0.4 + 0.6 * k;
+      c.style.transform = 'scale(' + (0.95 + 0.05 * k) + ')';
+      glows[i][j].style.opacity = 1 - k;
+    });
+  });
+  $('#hint').classList.toggle('on', introDone && scrollY < innerHeight * 0.4);
+  requestAnimationFrame(render);
+})();
+
+const closeAll = () => { ['wa', 'ai', 'menu'].forEach(k => $('#' + k).classList.remove('open')); };
+document.querySelectorAll('[data-pop]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const el = $('#' + b.dataset.pop), was = el.classList.contains('open');
+  closeAll(); if (!was) el.classList.add('open');
+}));
+document.querySelectorAll('.x').forEach(x => x.addEventListener('click', closeAll));
+document.querySelectorAll('.menu a:not([data-pop])').forEach(a => a.addEventListener('click', closeAll));
+document.addEventListener('click', e => { if (!e.target.closest('.pop,.dock,.menu')) closeAll(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('#menubtn').addEventListener('click', e => { e.stopPropagation(); closeAll(); $('#menu').classList.add('open'); });
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .15});
+document.querySelectorAll('#more h2,#more p,.beliefs>*,.rows>a,.visit,footer').forEach((el, i) => {
+  el.classList.add('rv');
+  el.style.transitionDelay = (i % 3) * 90 + 'ms';
+  io.observe(el);
+});
+
+function watch(t){
+  document.querySelectorAll('.tabs .btn').forEach(b => b.classList.toggle('solid', b.dataset.t === t));
+  const id = CHURCH.ytChannelId;
+  const src = t === 'live' ? 'https://www.youtube.com/embed/live_stream?channel=' + id : 'https://www.youtube.com/embed/videoseries?list=' + id.replace(/^UC/, 'UU');
+  $('#frame').innerHTML = id ? '<iframe src="' + src + '" title="Church YouTube" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+    : '<div class="poster"><b>' + (t === 'live' ? 'The live stream plays here' : 'Church videos play here') + '</b><span>Add the church YouTube channel ID in the CHURCH settings to show it on this page.</span></div>';
+}
+function prayerForm(){
+  const f = $('#pf'), m = $('#pmsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); m.textContent = 'Sending...';
+    fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()})
+      .then(r => { if (!r.ok) throw 0; f.reset(); m.textContent = 'Thank you. Your request has been sent to the priests.'; })
+      .catch(() => { m.textContent = 'This form starts working once the site is live on Netlify. For now, message the church on WhatsApp.'; });
+  });
+}
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.width = innerWidth; c.height = innerHeight;
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
+  document.body.append(c);
+  const x = c.getContext('2d'), cols = ['#e8590c', '#ffd23f', '#d6254a', '#1971c2', '#2b8a3e', '#ffffff', '#0a0a0a'], ps = [];
+  for (let i = 0; i < 200; i++) {
+    const left = i % 2, a = (Math.random() * 35 + 40) * Math.PI / 180, sp = 14 + Math.random() * 14;
+    ps.push({x: left ? 0 : c.width, y: c.height, vx: (left ? 1 : -1) * Math.cos(a) * sp, vy: -Math.sin(a) * sp, w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, col: cols[i % cols.length]});
+  }
+  (function tick(){
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => {
+      p.vy += 0.42; p.vx *= 0.99; p.vy *= 0.995; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+    });
+    if (ps.some(p => p.y < c.height + 40)) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+function giveForm(){
+  const f = $('#gf'), amt = f.elements.amount;
+  f.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
+    amt.value = b.dataset.a;
+    f.querySelectorAll('[data-a]').forEach(x => x.classList.toggle('solid', x === b));
+  }));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!(+amt.value > 0)) { $('#gmsg').textContent = 'Choose or enter an amount.'; return; }
+    $('#pg').innerHTML = '<h1>Thank you</h1><p class="lead">Your gift helps us serve our community. God bless you.</p><a class="btn" href="#">Back to home</a>';
+    confetti();
+  });
+}
+
+const PAGES = {
+ 'what-we-do': {t:'What we do', lead:'Ministry Church is a worshipping community that prays together, serves its neighbours and walks with people through every season of life.', items:[
+  {h:'Sunday worship', p:'We gather at 9:00 AM for songs, scripture and a message that speaks to everyday life. Children\'s church runs at the same time, so families can worship together.'},
+  {h:'Midweek prayer', p:'Every Wednesday at 6:00 PM we set aside an hour to pray for the church, our families and our country. Everyone is welcome, and requests can be sent in advance.'},
+  {h:'Outreach', p:'Each month our teams visit families, deliver food parcels and support school fees for children who would otherwise stay home.'},
+  {h:'Children and youth', p:'Sunday school, holiday programs and a Friday youth fellowship give young people a safe place to ask hard questions and grow in faith.'}]},
+ sermons: {t:'Sermons', lead:'Listen to recent messages from our pastors, or catch up on a series you missed.', items:SERMONS.map((x, i) => ({h:x.n, meta:x.sp + ', ' + x.m, p:x.s, href:'#/audio/' + i}))},
+ leadership: {t:'Leadership', lead:'Meet the people who lead our worship, teaching and care for the congregation.', items:LEADERS.map((x, i) => ({h:x.n, meta:x.r, p:x.l, href:'#/leader/' + i}))},
+ members: {t:'Members', lead:'The people who serve, sing, welcome and lead make Ministry Church what it is.', items:[
+  {h:'Grace Namuli', meta:'Choir leader', p:'Has led the choir for eight years and trains the youth voices every Saturday.'},
+  {h:'Peter Okello', meta:'Head usher', p:'Welcomes every visitor at the door and keeps Sunday service running smoothly.'},
+  {h:'Ruth Atim', meta:'Youth leader', p:'Runs Friday fellowship and the annual youth camp.'},
+  {h:'Samuel Kato', meta:'Church elder', p:'Visits the sick, counsels couples and chairs the welfare committee.'}]},
+ stories: {t:'Stories', lead:'Real moments from the people of our church, in their own words.', items:STORIES.map((x, i) => ({h:x.n, meta:x.d, p:x.q, href:'#/story/' + i}))},
+ events: {t:'Events', lead:'Come and join us. Everyone is welcome at every event.', items:[
+  {h:'Youth camp', meta:'Friday 13 to Sunday 15 November, church grounds', p:'Three days of worship, teaching, sport and fellowship for ages 13 to 25. Registration closes on 6 November.'},
+  {h:'Harvest Sunday', meta:'Sunday 22 November, 9:00 AM', p:'A thanksgiving service where families bring gifts from their harvest, shared afterwards with neighbours in need.'},
+  {h:'Family day', meta:'Saturday 5 December, 11:00 AM', p:'Games, food and prayer for the whole family, with a children\'s corner and a free health check.'},
+  {h:'Prayer week', meta:'Monday 7 to Friday 11 December, 6:00 AM', p:'Morning prayer every day before work and school. Come for ten minutes or stay for the full hour.'}]},
+ ministries: {t:'Ministries', lead:'There is a place for everyone to belong and to serve.', items:[
+  {h:'Children', p:'Sunday school, holiday programs and a safe, joyful place to learn about God.'},
+  {h:'Youth', p:'Friday fellowship, mentoring, sport and an annual camp for ages 13 to 25.'},
+  {h:'Women', p:'Prayer, counsel and practical support, including a small enterprise group.'},
+  {h:'Men', p:'Fellowship, accountability and leadership formation for fathers and sons.'},
+  {h:'Outreach', p:'Home visits, food drives and school support for families in need.'}]},
+ contact: {t:'Contact us', lead:'We would love to hear from you.', items:[
+  {h:'Visit us', p:'Add the street address, town and nearby landmarks here.'},
+  {h:'Service times', p:'Sunday 9:00 AM, Wednesday 6:00 PM, Friday 5:30 PM.'},
+  {h:'Call or WhatsApp', p:'Use the WhatsApp button to message the head priest or the church office.'},
+  {h:'Email', p:'info@ministrychurch.example'}]}
+};
+const PAGE_IC = {'what-we-do':'sun', sermons:'book', leadership:'person', members:'people', stories:'quote', events:'tent', ministries:'heart', contact:'speech'};
+Object.keys(PAGES).forEach(k => { PAGES[k].ic = PAGE_IC[k]; });
+const staggerPg = () => $('#pg').querySelectorAll(':scope > :not(.items), .items > *').forEach((n, i) => { n.style.animationDelay = Math.min(i, 10) * 70 + 'ms'; });
+const pageHtml = P => '<div class="ban"><svg viewBox="0 0 24 24"><path d="' + ICONS[P.ic] + '"/></svg></div><h1>' + P.t + '</h1><p class="lead">' + P.lead + '</p><div class="items">' + P.items.map(x => (x.href ? '<a class="item" href="' + x.href + '">' : '<div>') + '<b>' + x.h + '</b>' + (x.meta ? '<span>' + x.meta + '</span>' : '') + '<p>' + x.p + '</p>' + (x.href ? '</a>' : '</div>')).join('') + '</div><a class="btn solid" href="#">Back to home</a>';
+
+function route(){
+  if (!location.hash || location.hash === '#' || location.hash === '#/') {
+    $('#page').classList.remove('open');
+    document.body.style.overflow = '';
+    return;
+  }
+  const pm = location.hash.match(/^#\/p\/([a-z-]+)$/), P = pm && PAGES[pm[1]];
+  if (P) {
+    closeAll();
+    $('#pg').className = 'pg wide';
+    $('#pg').innerHTML = pageHtml(P);
+    staggerPg();
+    $('#page').classList.add('open');
+    $('#page').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    return;
+  }
+  const h = location.hash.match(/^#\/(leader|story|audio|live|videos|prayer|give)(?:\/(\d+))?$/);
+  if (!h) {
+    $('#page').classList.remove('open');
+    document.body.style.overflow = '';
+    return;
+  }
+  closeAll();
+  const k = h[1], i = +h[2] || 0;
+  const d = k === 'leader' ? LEADERS[i] : k === 'story' ? STORIES[i] : k === 'audio' ? SERMONS[i] : true;
+  if (!d) {
+    $('#page').classList.remove('open');
+    document.body.style.overflow = '';
+    return;
+  }
+  let html = '';
+  if (k === 'leader' || k === 'story') {
+    const ini = d.n.replace(/^(Rev\.|Mr\.|Mrs\.)\s*/, '')[0];
+    html = '<div class="ava">' + ini + '</div><h1>' + d.n + '</h1><p class="role">' + (d.r || d.d) + '</p><p class="lead">' + (k === 'leader' ? d.l : '&ldquo;' + d.q + '&rdquo;') + '</p>' + d.b.map(t => '<p>' + t + '</p>').join('') +
+      (k === 'leader' ? '<a class="btn solid" href="' + WA + '" target="_blank" rel="noopener">Message on WhatsApp</a>' : '<a class="btn" href="#/p/stories">More stories</a>');
+  } else if (k === 'audio') {
+    html = '<p class="role">Sermon audio</p><h1>' + d.n + '</h1><p class="role">' + d.sp + ', ' + d.m + '</p><p class="lead">' + d.s + '</p><audio controls preload="none"' + (d.src ? ' src="' + d.src + '"' : '') + '></audio><h3>More sermons</h3><div class="list">' +
+      SERMONS.map((x, j) => j === i ? '' : '<a href="#/audio/' + j + '"><b>' + x.n + '</b><span>' + x.sp + '</span></a>').join('') + '</div>';
+  } else if (k === 'prayer') {
+    html = '<h1>Prayer requests</h1><p class="lead">Share what you would like us to pray for. A priest will read every request.</p><form id="pf"><input type="hidden" name="form-name" value="prayer"><label>Your name (optional)<input name="name" autocomplete="name"></label><label>Your request<textarea name="request" rows="5" required></textarea></label><label class="chk"><input type="checkbox" name="private"> Keep this private to the priests</label><button class="btn solid" type="submit">Send request</button><p class="role" id="pmsg" style="margin-top:14px"></p></form>';
+  } else if (k === 'give') {
+    html = '<h1>Give</h1><p class="lead">Your gifts support worship, outreach, and the building of our church home.</p><form id="gf"><div class="amts"><button type="button" class="btn" data-a="10000">10,000</button><button type="button" class="btn" data-a="20000">20,000</button><button type="button" class="btn" data-a="50000">50,000</button><button type="button" class="btn" data-a="100000">100,000</button></div><label>Amount in UGX<input name="amount" inputmode="numeric" placeholder="Or type another amount"></label><label>Give by<select name="method"><option>Mobile money</option><option>Card</option><option>Bank transfer</option></select></label><button class="btn solid donate" type="submit">Give</button><p class="role" id="gmsg" style="margin-top:14px"></p></form>';
+  } else {
+    html = '<h1>Watch</h1><div class="tabs"><button class="btn" data-t="live">Live now</button><button class="btn" data-t="videos">Church videos</button></div><div class="frame" id="frame"></div><a class="btn" href="' + CHURCH.ytUrl + '" target="_blank" rel="noopener">Open our YouTube channel</a> <a class="btn" href="' + CHURCH.tiktokUrl + '" target="_blank" rel="noopener">Open our TikTok</a>';
+  }
+  const pg = $('#page'), el = $('#pg');
+  el.className = 'pg' + (k === 'live' || k === 'videos' ? ' wide' : '');
+  el.innerHTML = html;
+  staggerPg();
+  if (k === 'live' || k === 'videos') {
+    watch(k);
+    el.querySelectorAll('.tabs .btn').forEach(b => b.addEventListener('click', () => watch(b.dataset.t)));
+  }
+  if (k === 'prayer') prayerForm();
+  if (k === 'give') giveForm();
+  pg.classList.add('open');
+  pg.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+$('#back').addEventListener('click', () => { location.hash = ''; });
+addEventListener('hashchange', route);
+route();
+
+function flyDove(){
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const d = $('#dove'), W = innerWidth, H = innerHeight, n = 14, kf = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, ee = t * t * (3 - 2 * t);
+    kf.push({transform: 'translate(' + (W + 80 - t * (W + 340)) + 'px,' + (H * (0.82 - 0.66 * ee) + Math.sin(t * 9) * 16) + 'px) rotate(' + (14 * (1 - t) + Math.cos(t * 9) * 3) + 'deg)',
+      opacity: t < 0.08 ? t / 0.08 : t > 0.94 ? (1 - t) / 0.06 : 1});
+  }
+  d.style.display = 'block';
+  d.animate(kf, {duration: 10000, easing: 'linear'}).onfinish = () => { d.style.display = 'none'; };
+}
+setTimeout(flyDove, 7000); setInterval(flyDove, 60000);
+
+(function(){
+  const box = $('#rot'); if (!box) return;
+  const words = [['faith', '#e8590c'], ['hope', '#1971c2'], ['love', '#d6254a'], ['prayer', '#b87700'], ['family', '#2b8a3e']];
+  let i = 0, cur = box.firstElementChild;
+  const start = () => {
+    box.style.width = cur.offsetWidth + 'px';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(() => {
+      if (document.hidden) return;
+      i = (i + 1) % words.length;
+      const nx = document.createElement('span'); nx.className = 'w'; nx.textContent = words[i][0]; nx.style.color = words[i][1]; box.append(nx);
+      const old = cur, o = {duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards'};
+      box.style.width = nx.offsetWidth + 'px';
+      nx.animate([{transform: 'translateY(100%)', opacity: 0, filter: 'blur(8px)'}, {transform: 'none', opacity: 1, filter: 'blur(0)'}], o);
+      old.animate([{transform: 'none', opacity: 1, filter: 'blur(0)'}, {transform: 'translateY(-100%)', opacity: 0, filter: 'blur(8px)'}], o).onfinish = () => old.remove();
+      cur = nx;
+    }, 2600);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+
+$('#modstage').addEventListener('click', e => {
+  const nx = e.target.closest('.nx');
+  if (nx) {
+    const x = nx.closest('.mod').querySelector('.strip');
+    x.scrollTo({left: x.scrollLeft + x.clientWidth >= x.scrollWidth - 4 ? 0 : x.scrollLeft + x.clientWidth * 0.8, behavior: 'smooth'});
+    return;
+  }
+  if (!e.target.closest('.skip')) return;
+  const v = $('#veilx'); v.classList.add('on');
+  setTimeout(() => { $('#more').scrollIntoView(); setTimeout(() => v.classList.remove('on'), 160); }, 430);
+});
+
+let gl = 0, gliding = false, glideDir = 0, lastY = scrollY, lastT = 0, gestDir = 0, scrollDir = 0, touching = false, idle = 0, ty0 = 0, decided = false;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches, pageOpen = () => $('#page').classList.contains('open');
+const dur = d => Math.min(1500, 650 + Math.abs(d) / innerHeight * 650);
+function glide(to, ms){
+  cancelAnimationFrame(gl); gliding = true; const from = scrollY; let t0 = 0;
+  const step = t => {
+    if (!gliding) return; if (!t0) t0 = t;
+    const k = Math.min(1, (t - t0) / ms);
+    scrollTo(0, from + (to - from) * (0.5 - Math.cos(Math.PI * k) / 2));
+    if (k < 1) gl = requestAnimationFrame(step); else gliding = false;
+  };
+  gl = requestAnimationFrame(step);
+}
+const stopGlide = () => { gliding = false; cancelAnimationFrame(gl); };
+function heroGo(dir){
+  if (reduced() || pageOpen()) return;
+  const to = dir > 0 ? heroEnd + 0.57 / N * (modsH - innerHeight) : 0;
+  if (Math.abs(to - scrollY) > 6) { glideDir = dir; glide(to, dur(to - scrollY)); }
+}
+const inHero = () => scrollY < heroEnd - 2 && !pageOpen();
+['keydown', 'mousedown'].forEach(ev => addEventListener(ev, stopGlide, {passive: true}));
+addEventListener('touchstart', e => { touching = true; decided = false; gestDir = 0; ty0 = e.touches[0].clientY; stopGlide(); }, {passive: true});
+addEventListener('touchmove', e => {
+  const dy = e.touches[0].clientY - ty0;
+  if (Math.abs(dy) > 6) gestDir = dy < 0 ? 1 : -1;
+  if (scrollY >= heroEnd - 2 || pageOpen() || (scrollY <= 2 && dy > 0) || (Math.abs(dy) < 10 && !gliding)) return;
+  if (e.cancelable) e.preventDefault();
+  if (!decided) { decided = true; heroGo(gestDir); }
+}, {passive: false});
+addEventListener('touchend', () => { touching = false; wait(); }, {passive: true});
+addEventListener('touchcancel', () => { touching = false; }, {passive: true});
+addEventListener('wheel', e => {
+  gestDir = e.deltaY > 0 ? 1 : -1;
+  if (inHero() && !(scrollY <= 2 && e.deltaY < 0)) { e.preventDefault(); if (!gliding || glideDir !== gestDir) heroGo(gestDir); }
+  else stopGlide();
+}, {passive: false});
+function wait(){ clearTimeout(idle); idle = setTimeout(go, 100); }
+function go(){
+  if (touching || gliding || reduced() || pageOpen()) return;
+  if (gestDir && scrollDir && gestDir !== scrollDir) return;
+  if (!gestDir && performance.now() - lastT > 400) return;
+  const dir = scrollDir || gestDir, top = heroEnd, L = modsH - innerHeight, y = scrollY, moreTop = $('#more').offsetTop;
+  if (!dir || y < top || y >= moreTop - 2) return;
+  const at = a => top + a / N * L, a = (y - top) / L * N;
+  let to = null;
+  if (a < 0.5) to = dir > 0 ? at(0.57) : 0;
+  else if (a > N - 0.5) to = dir > 0 ? moreTop : at(N - 0.57);
+  else { const b = Math.round(a); if (b >= 1 && b <= N - 1 && Math.abs(a - b) < 0.36) to = dir > 0 ? at(b + 0.5) : at(b - 0.5); }
+  if (to !== null && Math.abs(to - y) > 6) glide(to, dur(to - y));
+}
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (!gliding) { const d = y - lastY; if (Math.abs(d) >= 2) { scrollDir = d > 0 ? 1 : -1; lastT = performance.now(); } }
+  lastY = y;
+  if (!gliding && !touching) wait();
+}, {passive: true});
+
+document.querySelectorAll('.strip').forEach(st => {
+  let x0 = 0, y0 = 0, sl0 = 0, mode = 0;
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sl0 = st.scrollLeft; mode = 0; }, {passive: true});
+  st.addEventListener('touchmove', e => {
+    const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (!mode && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) mode = Math.abs(dx) > Math.abs(dy) ? 1 : 2;
+    if (mode === 1) st.scrollLeft = sl0 - dx;
+  }, {passive: true});
+});
+
+const KB = [[/time|service|sunday|when|worship/, 'Sunday service is at 9:00 AM. Midweek prayer is Wednesday at 6:00 PM.'],
+  [/give|donat|tithe|offering/, 'Use the Donate button at the top of the page to give.'],
+  [/priest|pastor|contact|whatsapp|reach/, 'Tap the WhatsApp button to message the head priest or the church office.'],
+  [/where|address|location/, 'Our address is at the bottom of the page.']];
+const answer = q => { q = q.toLowerCase(); for (const [re, a] of KB) if (re.test(q)) return a; return 'I do not have that yet. Please tap WhatsApp to ask the church office.'; };
+const say = (t, me) => { const d = document.createElement('div'); d.className = 'm' + (me ? ' me' : ''); d.textContent = t; $('#msgs').append(d); $('#msgs').scrollTop = 1e6; };
+const ask = () => { const v = $('#q').value.trim(); if (!v) return; say(v, true); $('#q').value = ''; setTimeout(() => say(answer(v)), 400); };
+$('#send').addEventListener('click', ask);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+</script>
+</body>
+</html>

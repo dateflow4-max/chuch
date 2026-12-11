@@ -1,0 +1,6 @@
+{
+  "name": "Ministry Church",
+  "description": "A house built on faith, open to everyone. Experience worship, sermons, community, and service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
