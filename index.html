@@ -86,6 +86,14 @@ header{
   max-width:1160px;
   width:100%;
   margin:0 auto;
+  opacity:0;
+  transform:translateY(-18px);
+  pointer-events:none;
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1);
+}
+.hbar.show{
+  opacity:1;
+  transform:none;
   pointer-events:auto;
 }
 .mark{
@@ -214,13 +222,13 @@ header{
 #mods{height:560vh}
 .mod{
   position:absolute;
-  top:calc(50% + 34px);
+  top:50%;
   left:0;
   right:0;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:12px;
+  gap:18px;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -234,55 +242,56 @@ header{
   overflow-x:auto;
   scroll-snap-type:none;
   scrollbar-width:none;
-  padding:16px 0;
+  padding:20px 0;
   overscroll-behavior-x:none;
   touch-action:pan-y;
 }
 .strip::before,.strip::after{
   content:"";
-  flex:1 0 20px;
+  flex:1 0 24px;
 }
 .strip::-webkit-scrollbar{display:none}
 
 .card{
   flex:0 0 auto;
-  width:min(240px,calc((100vh - 250px) * .5625));
-  aspect-ratio:9/16;
+  width:clamp(260px, 20vw, 300px);
+  height:clamp(420px, 54vh, 500px);
   border-radius:26px;
   position:relative;
   scroll-snap-align:start;
   will-change:transform,opacity;
   text-decoration:none;
   color:#fff;
-  background:radial-gradient(90% 55% at 30% 8%,rgba(255,255,255,.5),transparent 60%),linear-gradient(var(--a,160deg),#d6d5d0,#6f6e6a);
+  background:radial-gradient(90% 55% at 30% 8%,rgba(255,255,255,.5),transparent 60%),linear-gradient(var(--a,160deg),#2b2b28,#121210);
   display:flex;
   flex-direction:column;
   justify-content:flex-end;
-  padding:24px 20px;
+  padding:26px 22px;
   border:1px solid rgba(255,255,255,.75);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 44px rgba(0,0,0,.26);
   overflow:hidden;
   transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .35s;
 }
 .card:hover,.card:focus-visible{
-  transform:translateY(-4px);
-  box-shadow:0 0 0 1.5px rgba(255,170,40,.95),0 20px 52px rgba(255,150,20,.45);
+  transform:translateY(-6px);
+  box-shadow:0 0 0 1.5px rgba(255,170,40,.95),0 22px 56px rgba(255,150,20,.45);
 }
 .card::before{
   content:"";
   position:absolute;
   inset:0;
   border-radius:inherit;
-  background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.52) 48%,rgba(0,0,0,.15) 82%,transparent 100%);
+  background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.52) 48%,rgba(0,0,0,.15) 80%,transparent 100%);
   z-index:1;
+  pointer-events:none;
 }
 .card>*{position:relative;z-index:2}
 .card-icon{
-  width:38px;
-  height:38px;
+  width:34px;
+  height:34px;
   margin-bottom:14px;
   color:#fff;
-  filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));
 }
 .card-icon svg{
   width:100%;
@@ -297,19 +306,18 @@ header{
   gap:6px;
 }
 .card-content b{
-  font:400 24px/1.12 'Instrument Serif',serif;
+  font:400 clamp(23px, 1.8vw, 27px)/1.15 'Instrument Serif',serif;
   display:block;
   letter-spacing:-.01em;
   color:#fff;
-  text-shadow:0 2px 8px rgba(0,0,0,.55);
+  text-shadow:0 2px 10px rgba(0,0,0,.7);
 }
 .card-content span{
-  font-size:13.5px;
+  font-size:14px;
   line-height:1.45;
-  opacity:.95;
   display:block;
-  color:#f2f2ef;
-  text-shadow:0 1px 6px rgba(0,0,0,.65);
+  color:rgba(255,255,255,.94);
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
 }
 .card img,.card video{
   position:absolute;
@@ -317,9 +325,14 @@ header{
   width:100%;
   height:100%;
   object-fit:cover;
-  filter:grayscale(1);
+  filter:grayscale(0.7) contrast(1.05);
   border-radius:inherit;
   z-index:0;
+  transition:transform .45s cubic-bezier(.16,1,.3,1),filter .45s;
+}
+.card:hover img{
+  transform:scale(1.04);
+  filter:grayscale(0.15) contrast(1.08);
 }
 .card>.gl{
   position:absolute;
@@ -333,15 +346,16 @@ header{
 
 @media(max-width:760px){
   .card{
-    width:min(150px,calc((100vh - 240px) * .5625));
+    width:clamp(170px, 50vw, 210px);
+    height:clamp(290px, 48vh, 350px);
     border-radius:20px;
-    padding:14px 12px;
+    padding:18px 14px;
   }
-  .card-icon{width:28px;height:28px;margin-bottom:8px}
-  .card-content b{font-size:18px}
-  .card-content span{font-size:11.5px}
-  .strip{padding:16px 0;gap:14px}
-  .strip::before,.strip::after{flex:0 0 12px}
+  .card-icon{width:26px;height:26px;margin-bottom:8px}
+  .card-content b{font-size:20px;line-height:1.15}
+  .card-content span{font-size:12.5px;line-height:1.35}
+  .strip{padding:14px 0;gap:14px}
+  .strip::before,.strip::after{flex:0 0 16px}
   .pop{right:12px;width:calc(100vw - 24px)}
   .dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #more{padding:64px 16px 100px}
@@ -469,11 +483,259 @@ footer{border-top:1px solid rgba(0,0,0,.14);padding-top:28px;color:var(--dim);fo
 .list a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(0,0,0,.14);text-decoration:none}
 .list span{color:var(--dim)}
 .tabs{display:flex;gap:8px;margin:18px 0}.tabs .btn,.pg .tabs .btn{margin:0}
-.frame{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0a0a0a;box-shadow:0 24px 60px rgba(0,0,0,.25);margin-bottom:18px}
-.frame iframe{width:100%;height:100%;border:0}
-.poster{height:100%;display:grid;place-content:center;gap:8px;text-align:center;padding:24px;color:#fff}
-.poster b{font:400 clamp(26px,4vw,42px) 'Instrument Serif',serif}
-.poster span{opacity:.7;max-width:38ch;margin:0 auto;font-size:15px}
+.frame{border-radius:24px;overflow:hidden;background:#0a0a0a;box-shadow:0 24px 60px rgba(0,0,0,.25);margin-bottom:24px}
+.frame iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+
+.vholder{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:22px;
+  overflow:hidden;
+  background:#111;
+  box-shadow:0 20px 50px rgba(0,0,0,.22);
+  margin:20px 0 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:22px 24px;
+  text-decoration:none;
+  color:#fff;
+  cursor:pointer;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .35s;
+}
+.vholder:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 0 1.5px rgba(255,170,40,.85),0 24px 60px rgba(0,0,0,.32);
+}
+.vholder img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s;
+}
+.vholder:hover img{
+  transform:scale(1.03);
+}
+.vholder::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,.55) 100%);
+  z-index:1;
+  pointer-events:none;
+}
+.vholder>*{position:relative;z-index:2}
+.vtop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.vbadge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;
+}
+.vbadge.live{
+  background:rgba(227,32,39,.9);
+  border-color:rgba(255,255,255,.45);
+  box-shadow:0 2px 14px rgba(227,32,39,.5);
+}
+.vbadge.live .dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff;
+  display:inline-block;
+  animation:vpulse 1.3s ease-in-out infinite;
+}
+@keyframes vpulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.35;transform:scale(.75)}
+}
+.vbtn-play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 1px #fff;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,box-shadow .3s,color .3s;
+}
+.vholder:hover .vbtn-play{
+  transform:translate(-50%,-50%) scale(1.1);
+  background:#E32027;
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 12px 34px rgba(227,32,39,.65);
+}
+.vbtn-play svg{
+  width:26px;
+  height:26px;
+  fill:currentColor;
+  margin-left:3px;
+}
+.vbottom{
+  margin-top:auto;
+}
+.vbottom h4{
+  font:400 clamp(20px, 3.2vw, 30px)/1.2 'Instrument Serif',serif;
+  margin:0 0 6px;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.7);
+}
+.vbottom p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.45;
+  color:rgba(255,255,255,.88);
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+.vdur{
+  font-size:11.5px;
+  font-weight:600;
+  padding:4px 8px;
+  border-radius:6px;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:#fff;
+}
+.vgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:18px;
+  margin:20px 0 28px;
+}
+.vcard{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(0,0,0,.1);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+}
+.vcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(0,0,0,.13);
+}
+.vthumb{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#111;
+}
+.vthumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s;
+}
+.vcard:hover .vthumb img{
+  transform:scale(1.05);
+}
+.vthumb::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 60%);
+  z-index:1;
+}
+.vcard .vbtn-play{
+  width:46px;
+  height:46px;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  z-index:2;
+}
+.vcard:hover .vbtn-play{
+  transform:translate(-50%,-50%) scale(1.08);
+  background:#E32027;
+  color:#fff;
+}
+.vcard .vbtn-play svg{
+  width:18px;
+  height:18px;
+  margin-left:2px;
+}
+.vthumb .vdur{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  z-index:2;
+}
+.vcard-body{
+  padding:14px 16px 16px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.vcard-body h4{
+  font:400 21px/1.2 'Instrument Serif',serif;
+  margin:0 0 4px;
+  color:var(--ink);
+}
+.vcard-body p{
+  margin:0;
+  font-size:13px;
+  color:var(--dim);
+  line-height:1.45;
+}
+.card .card-play-tag{
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  z-index:3;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+  transition:transform .2s,background .2s,color .2s;
+}
+.card:hover .card-play-tag{
+  transform:scale(1.1);
+  background:#E32027;
+  color:#fff;
+}
+.card .card-play-tag svg{
+  width:14px;
+  height:14px;
+  fill:currentColor;
+  margin-left:1.5px;
+}
 .pg label{display:block;margin:0 0 18px;font-weight:600;font-size:15px}
 .pg input:not([type=checkbox]),.pg textarea,.pg select{display:block;width:100%;margin-top:8px;padding:13px 16px;border-radius:16px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.8);font:inherit;font-weight:400;color:var(--ink)}
 .pg .chk{display:flex;gap:10px;align-items:center;font-weight:400}.pg .chk input{width:auto;margin:0}
@@ -529,6 +791,12 @@ footer{border-top:1px solid rgba(0,0,0,.14);padding-top:28px;color:var(--dim);fo
   }
   .hint{left:50%;transform:translateX(-50%);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
   .acts{gap:8px}.acts .btn{font-size:13px;padding:10px 14px}.btn.nx{width:38px;height:38px;padding:0}
+  .vholder{padding:16px 14px;border-radius:18px;margin:16px 0 20px}
+  .vbtn-play{width:54px;height:54px}
+  .vbtn-play svg{width:20px;height:20px}
+  .vbottom h4{font-size:20px}
+  .vbottom p{font-size:12.5px}
+  .vgrid{grid-template-columns:1fr;gap:14px}
 }
 .items>*{display:block;position:relative;padding:22px 0;border-top:1px solid rgba(0,0,0,.14);text-decoration:none}
 .items>*:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
@@ -729,7 +997,7 @@ const ICONS = {
 };
 
 const CARD_PHOTOS = {
-  'Sunday worship': 'https://images.unsplash.com/photo-1510936421592-12965440683a?auto=format&fit=crop&w=800&q=80',
+  'Sunday worship': 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=800&q=80',
   'Prayer': 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
   'Outreach': 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
   'Children': 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80',
@@ -747,12 +1015,12 @@ const CARD_PHOTOS = {
   'Live now': 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
   'Church videos': 'https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&fit=crop&w=800&q=80',
   'TikTok': 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80',
-  'YouTube': 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+  'YouTube': 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80',
   'Sarah Nakato': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
   'Joseph Mukasa': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
   'Esther Achieng': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
   'Send a request': 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',
-  'Midweek prayer': 'https://images.unsplash.com/photo-1508873696983-2df5c92063c7?auto=format&fit=crop&w=800&q=80',
+  'Midweek prayer': 'https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?auto=format&fit=crop&w=800&q=80',
   'Talk to a priest': 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80',
   'Youth camp': 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80',
   'Harvest Sunday': 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
@@ -776,15 +1044,42 @@ const MODS = [
  {t:'Events',href:'#/p/events',a:'See all events',c:[['Youth camp','Three days of fellowship and sport.'],['Harvest Sunday','Give thanks together.'],['Family day','Games, food, and prayer.'],['Prayer week','Morning prayer, all week.']]}
 ];
 
+const PLAY_ICON_SVG = '<svg viewBox="0 0 24 24"><polygon points="7,4 19,12 7,20"/></svg>';
+
+function videoHolderHtml(opts){
+  const playAct = opts.href ? "window.open('" + opts.href + "','_blank','noopener')" : "window.open('" + CHURCH.ytUrl + "','_blank','noopener')";
+  return '<div class="vholder" onclick="' + playAct + '" role="button" tabindex="0">' +
+    '<img src="' + opts.img + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+    '<div class="vtop">' +
+      '<span class="vbadge' + (opts.isLive ? ' live' : '') + '">' + (opts.isLive ? '<span class="dot"></span>' : '') + (opts.badge || 'Video') + '</span>' +
+      (opts.duration ? '<span class="vdur">' + opts.duration + '</span>' : '') +
+    '</div>' +
+    '<button class="vbtn-play" type="button" aria-label="Play video">' + PLAY_ICON_SVG + '</button>' +
+    '<div class="vbottom">' +
+      '<h4>' + opts.title + '</h4>' +
+      (opts.desc ? '<p>' + opts.desc + '</p>' : '') +
+    '</div>' +
+  '</div>';
+}
+
+const RECENT_VIDEOS = [
+  {t:'Living with Unshakable Faith', sp:'Rev. Samuel Kiwanuka', d:'1:08:24', img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'},
+  {t:'Sunday Praise & Choir Ministry', sp:'Grace Namuli & Church Choir', d:'34:12', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80'},
+  {t:'Overcoming in Times of Difficulty', sp:'Rev. Grace Namubiru', d:'48:50', img:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'},
+  {t:'Community Thanksgiving & Family Day', sp:'Church Community', d:'22:45', img:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'}
+];
+
 MODS.forEach(m => {
   const a = document.createElement('article'); a.className = 'mod';
   a.innerHTML = '<div class="strip">' + m.c.map((c, i) => {
     const h = c[3] || (m.k ? '#/' + m.k + '/' + i : m.href), ext = /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
     const photoUrl = CARD_PHOTOS[c[0]] || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
+    const isVideoCard = m.t === 'Watch' || c[0] === 'Live now' || c[0] === 'Church videos';
     return '<a class="card" href="' + h + '"' + ext + ' style="--a:' + (145 + (i * 19) % 50) + 'deg">' +
-      '<img src="' + photoUrl + '" alt="' + c[0] + '" loading="lazy">' +
+      '<img src="' + photoUrl + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
       '<div class="card-icon">' + icon(c[0]) + '</div>' +
       (c[2] ? '<i class="av">' + c[0][0] + '</i>' : '') +
+      (isVideoCard ? '<div class="card-play-tag">' + PLAY_ICON_SVG + '</div>' : '') +
       '<div class="card-content"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>' +
       '<i class="gl"></i></a>';
   }).join('') + '</div>' +
@@ -830,6 +1125,7 @@ let cur = 0;
   hn.style.opacity = 1 - clamp((h - 0.25) / 0.3);
   hn.style.visibility = h > 0.6 ? 'hidden' : 'visible';
   hn.style.transform = 'translateY(' + (-h * 40) + 'vh)';
+  $('#hbar').classList.toggle('show', scrollY > vh * 0.35 || h > 0.4);
   document.documentElement.style.setProperty('--blur', (clamp(m * 14) * 26) + 'px');
   const a = clamp(m) * N, WW = 0.36, S = t => t * t * (3 - 2 * t), T = b => clamp((a - b + WW) / (2 * WW));
   panels.forEach((p, i) => {
@@ -879,9 +1175,20 @@ document.querySelectorAll('#more h2,#more p,.beliefs>*,.rows>a,.visit,footer').f
 function watch(t){
   document.querySelectorAll('.tabs .btn').forEach(b => b.classList.toggle('solid', b.dataset.t === t));
   const id = CHURCH.ytChannelId;
-  const src = t === 'live' ? 'https://www.youtube.com/embed/live_stream?channel=' + id : 'https://www.youtube.com/embed/videoseries?list=' + id.replace(/^UC/, 'UU');
-  $('#frame').innerHTML = id ? '<iframe src="' + src + '" title="Church YouTube" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-    : '<div class="poster"><b>' + (t === 'live' ? 'The live stream plays here' : 'Church videos play here') + '</b><span>Add the church YouTube channel ID in the CHURCH settings to show it on this page.</span></div>';
+  if (id) {
+    const src = t === 'live' ? 'https://www.youtube.com/embed/live_stream?channel=' + id : 'https://www.youtube.com/embed/videoseries?list=' + id.replace(/^UC/, 'UU');
+    $('#frame').innerHTML = '<iframe src="' + src + '" title="Church YouTube" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    return;
+  }
+  const isLive = t === 'live';
+  const img = isLive
+    ? 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80'
+    : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80';
+  const badge = isLive ? 'Live broadcast • 1080p' : 'Sunday service recording';
+  const title = isLive ? 'Sunday Morning Worship & Sermon — Live from Sanctuary' : 'Sunday Celebration Service — Walking in Victory';
+  const desc = isLive ? 'Live congregational prayer, praise, and Sunday scripture sermon with Rev. Samuel Kiwanuka.' : 'Complete recorded service, prayers, and ministry teaching.';
+  const duration = isLive ? 'LIVE NOW' : '1:18:40';
+  $('#frame').innerHTML = videoHolderHtml({img, isLive, badge, title, desc, duration});
 }
 function prayerForm(){
   const f = $('#pf'), m = $('#pmsg');
@@ -926,12 +1233,22 @@ function giveForm(){
 }
 
 const PAGES = {
- 'what-we-do': {t:'What we do', lead:'Ministry Church is a worshipping community that prays together, serves its neighbours and walks with people through every season of life.', items:[
-  {h:'Sunday worship', p:'We gather at 9:00 AM for songs, scripture and a message that speaks to everyday life. Children\'s church runs at the same time, so families can worship together.'},
-  {h:'Midweek prayer', p:'Every Wednesday at 6:00 PM we set aside an hour to pray for the church, our families and our country. Everyone is welcome, and requests can be sent in advance.'},
-  {h:'Outreach', p:'Each month our teams visit families, deliver food parcels and support school fees for children who would otherwise stay home.'},
-  {h:'Children and youth', p:'Sunday school, holiday programs and a Friday youth fellowship give young people a safe place to ask hard questions and grow in faith.'}]},
- sermons: {t:'Sermons', lead:'Listen to recent messages from our pastors, or catch up on a series you missed.', items:SERMONS.map((x, i) => ({h:x.n, meta:x.sp + ', ' + x.m, p:x.s, href:'#/audio/' + i}))},
+ 'what-we-do': {
+   t:'What we do',
+   lead:'Ministry Church is a worshipping community that prays together, serves its neighbours and walks with people through every season of life.',
+   video: {img:'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80', badge:'Overview Video', duration:'3:45', title:'Welcome to Ministry Church — A Glimpse of Sunday Worship', desc:'Experience our worship, choir praise, scripture message, and warm community.'},
+   items:[
+    {h:'Sunday worship', p:'We gather at 9:00 AM for songs, scripture and a message that speaks to everyday life. Children\'s church runs at the same time, so families can worship together.'},
+    {h:'Midweek prayer', p:'Every Wednesday at 6:00 PM we set aside an hour to pray for the church, our families and our country. Everyone is welcome, and requests can be sent in advance.'},
+    {h:'Outreach', p:'Each month our teams visit families, deliver food parcels and support school fees for children who would otherwise stay home.'},
+    {h:'Children and youth', p:'Sunday school, holiday programs and a Friday youth fellowship give young people a safe place to ask hard questions and grow in faith.'}]
+ },
+ sermons: {
+   t:'Sermons',
+   lead:'Listen to recent messages from our pastors, or catch up on a series you missed.',
+   video: {img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80', badge:'Featured Sermon Video', duration:'46:18', title:'Walking in Faith When the Path is Unclear', desc:'Watch the full video message from Rev. Samuel Kiwanuka.'},
+   items:SERMONS.map((x, i) => ({h:x.n, meta:x.sp + ', ' + x.m, p:x.s, href:'#/audio/' + i}))
+ },
  leadership: {t:'Leadership', lead:'Meet the people who lead our worship, teaching and care for the congregation.', items:LEADERS.map((x, i) => ({h:x.n, meta:x.r, p:x.l, href:'#/leader/' + i}))},
  members: {t:'Members', lead:'The people who serve, sing, welcome and lead make Ministry Church what it is.', items:[
   {h:'Grace Namuli', meta:'Choir leader', p:'Has led the choir for eight years and trains the youth voices every Saturday.'},
@@ -939,17 +1256,27 @@ const PAGES = {
   {h:'Ruth Atim', meta:'Youth leader', p:'Runs Friday fellowship and the annual youth camp.'},
   {h:'Samuel Kato', meta:'Church elder', p:'Visits the sick, counsels couples and chairs the welfare committee.'}]},
  stories: {t:'Stories', lead:'Real moments from the people of our church, in their own words.', items:STORIES.map((x, i) => ({h:x.n, meta:x.d, p:x.q, href:'#/story/' + i}))},
- events: {t:'Events', lead:'Come and join us. Everyone is welcome at every event.', items:[
-  {h:'Youth camp', meta:'Friday 13 to Sunday 15 November, church grounds', p:'Three days of worship, teaching, sport and fellowship for ages 13 to 25. Registration closes on 6 November.'},
-  {h:'Harvest Sunday', meta:'Sunday 22 November, 9:00 AM', p:'A thanksgiving service where families bring gifts from their harvest, shared afterwards with neighbours in need.'},
-  {h:'Family day', meta:'Saturday 5 December, 11:00 AM', p:'Games, food and prayer for the whole family, with a children\'s corner and a free health check.'},
-  {h:'Prayer week', meta:'Monday 7 to Friday 11 December, 6:00 AM', p:'Morning prayer every day before work and school. Come for ten minutes or stay for the full hour.'}]},
- ministries: {t:'Ministries', lead:'There is a place for everyone to belong and to serve.', items:[
-  {h:'Children', p:'Sunday school, holiday programs and a safe, joyful place to learn about God.'},
-  {h:'Youth', p:'Friday fellowship, mentoring, sport and an annual camp for ages 13 to 25.'},
-  {h:'Women', p:'Prayer, counsel and practical support, including a small enterprise group.'},
-  {h:'Men', p:'Fellowship, accountability and leadership formation for fathers and sons.'},
-  {h:'Outreach', p:'Home visits, food drives and school support for families in need.'}]},
+ events: {
+   t:'Events',
+   lead:'Come and join us. Everyone is welcome at every event.',
+   video: {img:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80', badge:'Highlights Video', duration:'4:15', title:'Youth Camp & Annual Fellowship Highlights', desc:'Highlights from our last congregation camp and family day on church grounds.'},
+   items:[
+    {h:'Youth camp', meta:'Friday 13 to Sunday 15 November, church grounds', p:'Three days of worship, teaching, sport and fellowship for ages 13 to 25. Registration closes on 6 November.'},
+    {h:'Harvest Sunday', meta:'Sunday 22 November, 9:00 AM', p:'A thanksgiving service where families bring gifts from their harvest, shared afterwards with neighbours in need.'},
+    {h:'Family day', meta:'Saturday 5 December, 11:00 AM', p:'Games, food and prayer for the whole family, with a children\'s corner and a free health check.'},
+    {h:'Prayer week', meta:'Monday 7 to Friday 11 December, 6:00 AM', p:'Morning prayer every day before work and school. Come for ten minutes or stay for the full hour.'}]
+ },
+ ministries: {
+   t:'Ministries',
+   lead:'There is a place for everyone to belong and to serve.',
+   video: {img:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80', badge:'Ministries in Action', duration:'5:20', title:'Serving Together: Youth, Women, Men & Outreach', desc:'See our congregation serving families, mentoring youth, and sharing God\'s love.'},
+   items:[
+    {h:'Children', p:'Sunday school, holiday programs and a safe, joyful place to learn about God.'},
+    {h:'Youth', p:'Friday fellowship, mentoring, sport and an annual camp for ages 13 to 25.'},
+    {h:'Women', p:'Prayer, counsel and practical support, including a small enterprise group.'},
+    {h:'Men', p:'Fellowship, accountability and leadership formation for fathers and sons.'},
+    {h:'Outreach', p:'Home visits, food drives and school support for families in need.'}]
+ },
  contact: {t:'Contact us', lead:'We would love to hear from you.', items:[
   {h:'Visit us', p:'Add the street address, town and nearby landmarks here.'},
   {h:'Service times', p:'Sunday 9:00 AM, Wednesday 6:00 PM, Friday 5:30 PM.'},
@@ -959,7 +1286,7 @@ const PAGES = {
 const PAGE_IC = {'what-we-do':'sun', sermons:'book', leadership:'person', members:'people', stories:'quote', events:'tent', ministries:'heart', contact:'speech'};
 Object.keys(PAGES).forEach(k => { PAGES[k].ic = PAGE_IC[k]; });
 const staggerPg = () => $('#pg').querySelectorAll(':scope > :not(.items), .items > *').forEach((n, i) => { n.style.animationDelay = Math.min(i, 10) * 70 + 'ms'; });
-const pageHtml = P => '<div class="ban"><svg viewBox="0 0 24 24"><path d="' + ICONS[P.ic] + '"/></svg></div><h1>' + P.t + '</h1><p class="lead">' + P.lead + '</p><div class="items">' + P.items.map(x => (x.href ? '<a class="item" href="' + x.href + '">' : '<div>') + '<b>' + x.h + '</b>' + (x.meta ? '<span>' + x.meta + '</span>' : '') + '<p>' + x.p + '</p>' + (x.href ? '</a>' : '</div>')).join('') + '</div><a class="btn solid" href="#">Back to home</a>';
+const pageHtml = P => '<div class="ban"><svg viewBox="0 0 24 24"><path d="' + ICONS[P.ic] + '"/></svg></div><h1>' + P.t + '</h1><p class="lead">' + P.lead + '</p>' + (P.video ? videoHolderHtml(P.video) : '') + '<div class="items">' + P.items.map(x => (x.href ? '<a class="item" href="' + x.href + '">' : '<div>') + '<b>' + x.h + '</b>' + (x.meta ? '<span>' + x.meta + '</span>' : '') + '<p>' + x.p + '</p>' + (x.href ? '</a>' : '</div>')).join('') + '</div><a class="btn solid" href="#">Back to home</a>';
 
 function route(){
   if (!location.hash || location.hash === '#' || location.hash === '#/') {
@@ -998,14 +1325,31 @@ function route(){
     html = '<div class="ava">' + ini + '</div><h1>' + d.n + '</h1><p class="role">' + (d.r || d.d) + '</p><p class="lead">' + (k === 'leader' ? d.l : '&ldquo;' + d.q + '&rdquo;') + '</p>' + d.b.map(t => '<p>' + t + '</p>').join('') +
       (k === 'leader' ? '<a class="btn solid" href="' + WA + '" target="_blank" rel="noopener">Message on WhatsApp</a>' : '<a class="btn" href="#/p/stories">More stories</a>');
   } else if (k === 'audio') {
-    html = '<p class="role">Sermon audio</p><h1>' + d.n + '</h1><p class="role">' + d.sp + ', ' + d.m + '</p><p class="lead">' + d.s + '</p><audio controls preload="none"' + (d.src ? ' src="' + d.src + '"' : '') + '></audio><h3>More sermons</h3><div class="list">' +
+    const vCard = videoHolderHtml({
+      img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80',
+      badge: 'Sermon Video Broadcast',
+      duration: '48:30',
+      title: 'Watch Message: ' + d.n,
+      desc: d.sp + ' • Sunday Service at Ministry Church Sanctuary'
+    });
+    html = '<p class="role">Sermon audio & video</p><h1>' + d.n + '</h1><p class="role">' + d.sp + ', ' + d.m + '</p><p class="lead">' + d.s + '</p>' +
+      vCard +
+      '<h3 style="margin:26px 0 10px">Listen to Audio</h3><audio controls preload="none"' + (d.src ? ' src="' + d.src + '"' : '') + '></audio><h3>More sermons</h3><div class="list">' +
       SERMONS.map((x, j) => j === i ? '' : '<a href="#/audio/' + j + '"><b>' + x.n + '</b><span>' + x.sp + '</span></a>').join('') + '</div>';
   } else if (k === 'prayer') {
     html = '<h1>Prayer requests</h1><p class="lead">Share what you would like us to pray for. A priest will read every request.</p><form id="pf"><input type="hidden" name="form-name" value="prayer"><label>Your name (optional)<input name="name" autocomplete="name"></label><label>Your request<textarea name="request" rows="5" required></textarea></label><label class="chk"><input type="checkbox" name="private"> Keep this private to the priests</label><button class="btn solid" type="submit">Send request</button><p class="role" id="pmsg" style="margin-top:14px"></p></form>';
   } else if (k === 'give') {
     html = '<h1>Give</h1><p class="lead">Your gifts support worship, outreach, and the building of our church home.</p><form id="gf"><div class="amts"><button type="button" class="btn" data-a="10000">10,000</button><button type="button" class="btn" data-a="20000">20,000</button><button type="button" class="btn" data-a="50000">50,000</button><button type="button" class="btn" data-a="100000">100,000</button></div><label>Amount in UGX<input name="amount" inputmode="numeric" placeholder="Or type another amount"></label><label>Give by<select name="method"><option>Mobile money</option><option>Card</option><option>Bank transfer</option></select></label><button class="btn solid donate" type="submit">Give</button><p class="role" id="gmsg" style="margin-top:14px"></p></form>';
   } else {
-    html = '<h1>Watch</h1><div class="tabs"><button class="btn" data-t="live">Live now</button><button class="btn" data-t="videos">Church videos</button></div><div class="frame" id="frame"></div><a class="btn" href="' + CHURCH.ytUrl + '" target="_blank" rel="noopener">Open our YouTube channel</a> <a class="btn" href="' + CHURCH.tiktokUrl + '" target="_blank" rel="noopener">Open our TikTok</a>';
+    const vGrid = '<h3 style="margin:32px 0 14px">Recent Services & Broadcasts</h3><div class="vgrid">' +
+      RECENT_VIDEOS.map(v => '<a class="vcard" href="' + CHURCH.ytUrl + '" target="_blank" rel="noopener">' +
+        '<div class="vthumb"><img src="' + v.img + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+        '<div class="vbtn-play">' + PLAY_ICON_SVG + '</div><span class="vdur">' + v.d + '</span></div>' +
+        '<div class="vcard-body"><h4>' + v.t + '</h4><p>' + v.sp + '</p></div></a>'
+      ).join('') + '</div>';
+    html = '<h1>Watch</h1><div class="tabs"><button class="btn" data-t="live">Live now</button><button class="btn" data-t="videos">Church videos</button></div><div class="frame" id="frame"></div>' +
+      vGrid +
+      '<div style="margin-top:28px"><a class="btn solid" href="' + CHURCH.ytUrl + '" target="_blank" rel="noopener">Open our YouTube channel</a> <a class="btn" href="' + CHURCH.tiktokUrl + '" target="_blank" rel="noopener">Open our TikTok</a></div>';
   }
   const pg = $('#page'), el = $('#pg');
   el.className = 'pg' + (k === 'live' || k === 'videos' ? ' wide' : '');
