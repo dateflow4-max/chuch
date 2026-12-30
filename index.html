@@ -2898,20 +2898,20 @@ function renderPaymentStep(data){
   const d = data.donation;
   const hasCheckout = Boolean(data.checkoutUrl && /^https?:\/\//i.test(data.checkoutUrl));
   $('#pg').innerHTML =
-    '<p class="role">Whop Card Checkout</p>' +
+    '<p class="role">Online Giving</p>' +
     '<h1>Complete your gift</h1>' +
     '<div class="receipt">' +
       '<div class="receipt-row"><span>Reference</span><strong>' + esc(d.reference) + '</strong></div>' +
       '<div class="receipt-row"><span>Amount</span><strong>' + esc(data.tierLabel || money(d.amount, d.currency)) + '</strong></div>' +
       '<div class="receipt-row"><span>Fund</span><strong>' + esc(d.fund) + '</strong></div>' +
       '<div class="receipt-row"><span>Frequency</span><strong>' + esc(d.frequency) + '</strong></div>' +
-      '<div class="receipt-row"><span>Payment</span><strong>Card (Whop Checkout)</strong></div>' +
-      '<div class="receipt-row"><span>Status</span><span class="badge-soft ' + (hasCheckout ? 'ok' : 'wait') + '">' + esc(hasCheckout ? 'Redirecting to Whop' : 'Awaiting Whop env vars') + '</span></div>' +
+      '<div class="receipt-row"><span>Payment</span><strong>Online Card</strong></div>' +
+      '<div class="receipt-row"><span>Status</span><span class="badge-soft ' + (hasCheckout ? 'ok' : 'wait') + '">' + esc(hasCheckout ? 'Ready for checkout' : 'Gift recorded') + '</span></div>' +
     '</div>' +
     '<div class="panel-box"><p style="margin:0">' + esc(data.instructions) + '</p></div>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-      (hasCheckout ? '<a class="btn solid donate" href="' + esc(safeUrl(data.checkoutUrl)) + '">Continue to Whop Checkout</a>' : '') +
-      (d.mode === 'sandbox' ? '<button class="btn' + (hasCheckout ? '' : ' solid donate') + '" id="confirm-gift">Preview thank-you receipt</button>' : '') +
+      (hasCheckout ? '<a class="btn solid donate" href="' + esc(safeUrl(data.checkoutUrl)) + '">Continue to card checkout</a>' : '') +
+      (d.mode === 'sandbox' ? '<button class="btn' + (hasCheckout ? '' : ' solid donate') + '" id="confirm-gift">View thank-you receipt</button>' : '') +
       '<a class="btn" href="#/give">Choose another amount</a>' +
     '</div>' +
     '<div id="cmsg"></div>';
@@ -2925,7 +2925,7 @@ function renderPaymentStep(data){
       renderThankYouPage(out.receipt);
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Preview thank-you receipt';
+      btn.textContent = 'View thank-you receipt';
       $('#cmsg').className = 'msg-err';
       $('#cmsg').textContent = err.message;
     }
@@ -2945,8 +2945,8 @@ function renderThankYouPage(receipt){
         '<div class="receipt-row"><span>Donor</span><strong>' + esc(r.donorName || 'Generous Giver') + '</strong></div>' +
         '<div class="receipt-row"><span>Amount</span><strong>' + esc(money(r.amount, r.currency)) + '</strong></div>' +
         '<div class="receipt-row"><span>Fund</span><strong>' + esc(r.fund || 'General Tithe & Offering') + '</strong></div>' +
-        '<div class="receipt-row"><span>Method</span><strong>Card (Whop)</strong></div>' +
-        '<div class="receipt-row"><span>Status</span><span class="badge-soft ' + (r.status === 'completed' ? 'ok' : 'wait') + '">' + esc(r.status === 'completed' ? 'Confirmed' : 'Processing via Whop') + '</span></div>' +
+        '<div class="receipt-row"><span>Method</span><strong>Online Card</strong></div>' +
+        '<div class="receipt-row"><span>Status</span><span class="badge-soft ' + (r.status === 'completed' ? 'ok' : 'wait') + '">' + esc(r.status === 'completed' ? 'Confirmed' : 'Processing') + '</span></div>' +
       '</div>'
     ) : '') +
     '<div class="social-row" style="margin-top:10px">' +
@@ -3548,7 +3548,7 @@ async function renderAdminPage(keepTab){
           '<p class="lead">Create your office password once to manage pages, photos, live videos, songs, sermons, leaders, events, and bookings.</p>' +
           '<div class="panel-box" style="max-width:460px">' +
             '<form id="asetup">' +
-              '<label>Choose office password (min 8 characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>' +
+              '<label>Choose office password (min 4 characters)<input name="password" type="password" required minlength="4" autocomplete="new-password"></label>' +
               '<button class="btn solid" type="submit">Save &amp; sign in</button>' +
               '<div id="amsg"></div>' +
             '</form>' +
@@ -3581,7 +3581,10 @@ async function renderAdminPage(keepTab){
           const res = await api('/api/admin/login', { method: 'POST', body: { password: e.target.elements.password.value } });
           STATE.adminToken = res.token;
           renderAdminPage();
-        } catch (err) { m.className = 'msg-err'; m.textContent = err.message; }
+        } catch (err) {
+          if (err && err.status === 409) { renderAdminPage(); return; }
+          m.className = 'msg-err'; m.textContent = err.message;
+        }
       });
       return;
     }
@@ -5479,7 +5482,7 @@ function localSearch(q) {
   const clean = q.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
   const rules = [
     [['time','service','sunday','worship','midweek','schedule','when'], () => c.serviceTimes.map(s => s.label + ': ' + s.time).join('. ') + '.'],
-    [['give','donate','tithe','offering','money','card','whop','pay'], () => 'Tap the red Donate button or open Give (#/give), select one of the preset amounts, and tap Pay by card to complete checkout securely on Whop.'],
+    [['give','donate','tithe','offering','money','card','whop','pay'], () => 'Tap the red Donate button or open Give (#/give), choose your currency and preset amount, and tap Pay by card to complete your gift securely.'],
     [['song','songs','worship','choir','music','lyrics'], () => 'Explore our worship songs (' + (STATE.songs || []).map(s => '"' + s.title + '"').join(', ') + ') on the Worship songs page (#/p/songs).'],
     [['book','appointment','schedule','counsel','meet','visit','pastor meeting'], () => 'Tap Book appointment (#/book) to open the guided booking popup, choose who to meet, pick a date and time, and send your confirmation straight to their WhatsApp.'],
     [['group','whatsapp group','join group','community group'], () => 'Join our WhatsApp groups (' + (c.whatsappGroups || []).map(g => g.name).join(', ') + ') by tapping the WhatsApp button in the bottom-right corner or visiting Contact (#/p/contact).'],

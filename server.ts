@@ -97,12 +97,10 @@ const revokedTokens = new Set<string>();
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
 
 function sessionSigningSecret(): string {
-  const store = loadStore();
   return (
-    process.env.SESSION_SECRET ||
-    process.env.ADMIN_PASSCODE ||
-    process.env.WHOP_API_KEY ||
-    store.adminAuth?.hash ||
+    (process.env.SESSION_SECRET || '').trim() ||
+    (process.env.ADMIN_PASSCODE || '').trim() ||
+    (process.env.WHOP_API_KEY || '').trim() ||
     'ministry-church-session-key'
   );
 }
@@ -1261,7 +1259,7 @@ Guidelines:
 // --- Office / Admin Auth & Endpoints ---
 app.get('/api/admin/status', (_req, res) => {
   const store = loadStore();
-  const envConfigured = Boolean(process.env.ADMIN_PASSCODE);
+  const envConfigured = Boolean((process.env.ADMIN_PASSCODE || '').trim());
   const claimed = Boolean(store.adminAuth);
   res.json({
     envConfigured,
@@ -1272,13 +1270,14 @@ app.get('/api/admin/status', (_req, res) => {
 
 app.post('/api/admin/setup', (req, res) => {
   const store = loadStore();
-  if (process.env.ADMIN_PASSCODE || store.adminAuth) {
+  const envPass = (process.env.ADMIN_PASSCODE || '').trim();
+  if (envPass || store.adminAuth) {
     res.status(403).json({ error: 'Admin access is already configured.' });
     return;
   }
   const password = cleanText(req.body?.password, 128);
-  if (password.length < 8) {
-    res.status(400).json({ error: 'Choose a password with at least 8 characters.' });
+  if (password.length < 4) {
+    res.status(400).json({ error: 'Choose a password with at least 4 characters.' });
     return;
   }
   const hashed = hashPassword(password);
@@ -1297,7 +1296,7 @@ app.post('/api/admin/login', (req, res) => {
     return;
   }
 
-  const envPass = process.env.ADMIN_PASSCODE || '';
+  const envPass = (process.env.ADMIN_PASSCODE || '').trim();
   if (envPass) {
     if (!safeEqualText(password, envPass)) {
       res.status(401).json({ error: 'Incorrect password.' });

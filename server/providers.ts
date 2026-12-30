@@ -448,7 +448,7 @@ export async function createWhopPaymentIntent(
       mode: 'live',
       checkoutUrl: null,
       status: 'pending',
-      instructions: `Your gift of ${donation.currency} ${donation.amount.toLocaleString()} (≈ $${amountUsd.toFixed(2)} USD) is logged with reference ${donation.reference}. Set WHOP_COMPANY_ID (your biz_... ID) in your environment variables to enable automatic USD Whop Checkout sessions.`,
+      instructions: `Thank you! Your gift pledge of ${donation.currency} ${donation.amount.toLocaleString()} for ${donation.fund} has been recorded (Reference: ${donation.reference}). You can complete your gift via bank transfer, mobile money, or the church office.`,
     };
   }
 
@@ -458,7 +458,7 @@ export async function createWhopPaymentIntent(
     mode: 'sandbox',
     checkoutUrl: null,
     status: 'pending',
-    instructions: `Preview mode: ${donation.currency} ${donation.amount.toLocaleString()} converts to $${amountUsd.toFixed(2)} USD for Whop Checkout (${donation.fund}). Set WHOP_API_KEY, WHOP_COMPANY_ID, and WHOP_WEBHOOK_SECRET as environment variables to activate live card payments. Reference: ${donation.reference}.`,
+    instructions: `Thank you! Your gift of ${donation.currency} ${donation.amount.toLocaleString()} for ${donation.fund} has been recorded (Reference: ${donation.reference}). Online card checkout is currently being finalized—our church office can assist on WhatsApp, or you may give directly via bank transfer or mobile money.`,
   };
 }
 
