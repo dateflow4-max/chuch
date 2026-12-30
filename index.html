@@ -5,8 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ministry Church</title>
 <meta name="description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ministry Church">
 <meta property="og:title" content="Ministry Church">
 <meta property="og:description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
+<meta property="og:image" content="/icon-512x512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ministry Church">
+<meta name="twitter:description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
+<meta name="twitter:image" content="/icon-512x512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Ministry Church",
+  "description": "A house built on faith, open to everyone. Experience worship, sermons, community, and service.",
+  "logo": "/icon-512x512.png",
+  "image": "/icon-512x512.png"
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -537,15 +562,13 @@ footer{border-top:1px solid rgba(0,0,0,.14);padding-top:28px;color:var(--dim);fo
   position:fixed;
   inset:0;
   z-index:40;
-  background:rgba(243,242,239,.84);
-  backdrop-filter:blur(30px);
-  -webkit-backdrop-filter:blur(30px);
+  background:var(--bg);
   overflow:auto;
   display:none;
   padding:calc(76px + env(safe-area-inset-top,0px)) 20px 90px;
 }
 .page.open{display:block;animation:pp .4s cubic-bezier(.16,1,.3,1)}
-.back{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:20px;z-index:2}
+.back{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:20px;z-index:5;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .pg{max-width:720px;margin:0 auto}
 .pg .ava{width:120px;height:120px;border-radius:50%;background:linear-gradient(160deg,#cfcec9,#6f6e6a);display:grid;place-items:center;color:#fff;font:400 52px 'Instrument Serif',serif;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.2)}
 .pg h1{font:400 clamp(40px,8vw,72px)/1 'Instrument Serif',serif;margin:0 0 6px}
@@ -824,7 +847,7 @@ footer{border-top:1px solid rgba(0,0,0,.14);padding-top:28px;color:var(--dim);fo
 .beliefs>div{position:relative;padding-bottom:20px}
 .beliefs>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ff9a1f,#ffd23f,transparent);opacity:0;transition:opacity .4s}
 .beliefs>div:hover::after{opacity:1}
-.vx{position:fixed;inset:0;z-index:25;background:rgba(243,242,239,.92);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);opacity:0;pointer-events:none;transition:opacity .42s}
+.vx{position:fixed;inset:0;z-index:25;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .42s}
 .vx.on{opacity:1;pointer-events:auto}
 .amts{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.amts .btn{margin:0}
 .dove{width:160px}
@@ -1036,7 +1059,7 @@ a.item:hover::after{opacity:1}
 .stat-card[data-jump]{cursor:pointer;transition:border-color .16s,transform .15s,box-shadow .16s}
 .stat-card[data-jump]:hover{border-color:rgba(0,0,0,.32);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
 .adm-shell{display:grid;grid-template-columns:248px minmax(0,1fr);gap:24px;align-items:start}
-.adm-side{background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.09);border-radius:20px;padding:14px;position:sticky;top:14px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+.adm-side{background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.09);border-radius:20px;padding:14px;position:sticky;top:14px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
 .adm-side::-webkit-scrollbar{display:none}
 .adm-side-head{display:none;align-items:center;justify-content:space-between;padding:4px 8px 12px;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:10px}
 .adm-side-head strong{font:400 22px/1.1 'Instrument Serif',serif}
@@ -1048,7 +1071,7 @@ a.item:hover::after{opacity:1}
 .adm-nav-cnt{font-size:12px;font-weight:600;color:var(--dim);flex-shrink:0}
 .adm-nav-cnt.warn{color:#b04008}
 .adm-nav-btn.act .adm-nav-cnt{color:rgba(255,255,255,.78)}
-.adm-main{min-width:0;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:20px 22px}
+.adm-main{min-width:0;background:rgba(255,255,255,.95);border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:20px 22px}
 .adm-mob-bar,.adm-side-bg{display:none}
 @media(max-width:880px){
   .adm-shell{grid-template-columns:1fr;gap:0}
@@ -1469,11 +1492,17 @@ async function api(url, options){
   }
   delete opts.auth;
   const res = await fetch(url, opts);
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
   let data = null;
   try { data = await res.json(); } catch {}
   if (!res.ok) {
     const err = new Error((data && data.error) || 'Request failed (' + res.status + ')');
     err.status = res.status;
+    throw err;
+  }
+  if (data === null || (ct && !ct.includes('json'))) {
+    const err = new Error('Church Office API returned an invalid response. Please confirm the API server function is active.');
+    err.status = 502;
     throw err;
   }
   return data;
@@ -3510,6 +3539,9 @@ async function renderAdminPage(keepTab){
   try {
     if (!STATE.adminToken) {
       const st = await api('/api/admin/status');
+      if (!st || typeof st !== 'object') {
+        throw new Error('Could not reach the Church Office API.');
+      }
       if (st.needsSetup) {
         el.innerHTML =
           '<h1>Set up Church Office</h1>' +
@@ -4820,8 +4852,14 @@ async function renderAdminPage(keepTab){
     el.querySelectorAll('.stat-card[data-jump]').forEach(c => c.addEventListener('click', () => showTab(c.dataset.jump)));
     showTab(adminActiveTab || 'pages');
   } catch (err) {
-    if (err.status === 401) { STATE.adminToken = null; renderAdminPage(); return; }
-    el.innerHTML = '<h1>Church office</h1><p class="msg-err">' + esc(err.message || 'Connect the Node backend to use the Church Office dashboard.') + '</p>';
+    if (err && err.status === 401) { STATE.adminToken = null; renderAdminPage(); return; }
+    el.innerHTML =
+      '<h1>Church office</h1>' +
+      '<div class="panel-box" style="max-width:520px">' +
+        '<p class="msg-err" style="margin:0 0 12px">' + esc((err && err.message) || 'Could not reach the Church Office backend.') + '</p>' +
+        '<button type="button" class="btn solid sm" id="adm-retry">Try again</button>' +
+      '</div>';
+    if ($('#adm-retry')) $('#adm-retry').addEventListener('click', () => renderAdminPage(adminActiveTab));
   }
 }
 

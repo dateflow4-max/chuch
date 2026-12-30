@@ -1,11 +1,22 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, '..', 'data');
+const CURRENT_DIR =
+  typeof __dirname !== 'undefined'
+    ? __dirname
+    : import.meta.url
+      ? path.dirname(fileURLToPath(import.meta.url))
+      : process.cwd();
+const BUNDLED_DATA_DIR = path.resolve(CURRENT_DIR, '..', 'data');
+const IS_SERVERLESS = Boolean(
+  process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+);
+export const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'ministry-church-data')
+  : BUNDLED_DATA_DIR;
 const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
 
 export interface ChurchServiceTime {

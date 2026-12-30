@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import {
+  DATA_DIR,
   buildChurchKnowledge,
   generateAppointmentRef,
   generateDonationRef,
@@ -43,13 +44,17 @@ import {
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const CURRENT_DIR =
+  typeof __dirname !== 'undefined'
+    ? __dirname
+    : import.meta.url
+      ? path.dirname(fileURLToPath(import.meta.url))
+      : process.cwd();
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-const UPLOADS_DIR = path.resolve(__dirname, 'data', 'uploads');
+const UPLOADS_DIR = path.resolve(DATA_DIR, 'uploads');
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
@@ -88,7 +93,19 @@ const ai = new GoogleGenAI({
 
 // --- Helpers & Security ---
 const sessions = new Map<string, { expiresAt: number }>();
+const revokedTokens = new Set<string>();
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
+
+function sessionSigningSecret(): string {
+  const store = loadStore();
+  return (
+    process.env.SESSION_SECRET ||
+    process.env.ADMIN_PASSCODE ||
+    process.env.WHOP_API_KEY ||
+    store.adminAuth?.hash ||
+    'ministry-church-session-key'
+  );
+}
 
 function cleanText(val: unknown, maxLen: number): string {
   if (typeof val !== 'string') return '';
@@ -171,8 +188,12 @@ function safeEqualText(a: string, b: string): boolean {
 }
 
 function issueSessionToken(): string {
-  const token = crypto.randomBytes(32).toString('base64url');
-  sessions.set(token, { expiresAt: Date.now() + SESSION_TTL_MS });
+  const exp = Date.now() + SESSION_TTL_MS;
+  const nonce = crypto.randomBytes(16).toString('base64url');
+  const payload = `${exp}.${nonce}`;
+  const sig = crypto.createHmac('sha256', sessionSigningSecret()).update(payload).digest('base64url');
+  const token = `${payload}.${sig}`;
+  sessions.set(token, { expiresAt: exp });
   return token;
 }
 
@@ -183,6 +204,18 @@ function pruneSessions(): void {
   }
 }
 
+function verifyStatelessSessionToken(token: string): boolean {
+  if (revokedTokens.has(token)) return false;
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  const [expStr, nonce, sig] = parts;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || exp <= Date.now() || !nonce || !sig) return false;
+  const payload = `${expStr}.${nonce}`;
+  const expected = crypto.createHmac('sha256', sessionSigningSecret()).update(payload).digest('base64url');
+  return safeEqualText(sig, expected);
+}
+
 function requireAdmin(req: express.Request, res: express.Response, next: express.NextFunction): void {
   pruneSessions();
   const header = req.headers.authorization || '';
@@ -191,13 +224,23 @@ function requireAdmin(req: express.Request, res: express.Response, next: express
     return;
   }
   const token = header.slice(7).trim();
-  const session = sessions.get(token);
-  if (!session || session.expiresAt <= Date.now()) {
-    sessions.delete(token);
+  if (revokedTokens.has(token)) {
     res.status(401).json({ error: 'Session expired. Please sign in again.' });
     return;
   }
-  next();
+  const session = sessions.get(token);
+  if (session && session.expiresAt > Date.now()) {
+    next();
+    return;
+  }
+  if (verifyStatelessSessionToken(token)) {
+    const exp = Number(token.split('.')[0]);
+    sessions.set(token, { expiresAt: exp });
+    next();
+    return;
+  }
+  sessions.delete(token);
+  res.status(401).json({ error: 'Session expired. Please sign in again.' });
 }
 
 function publicLiveStatus(config: {
@@ -1281,7 +1324,9 @@ app.post('/api/admin/login', (req, res) => {
 app.post('/api/admin/logout', (req, res) => {
   const header = req.headers.authorization || '';
   if (header.startsWith('Bearer ')) {
-    sessions.delete(header.slice(7).trim());
+    const token = header.slice(7).trim();
+    sessions.delete(token);
+    revokedTokens.add(token);
   }
   res.json({ ok: true });
 });
@@ -2159,7 +2204,8 @@ app.patch('/api/admin/config', requireAdmin, (req, res) => {
 // Vite middleware in dev or static server in prod
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
-    const { createServer: createViteServer } = await import('vite');
+    const vitePkg = 'vite';
+    const { createServer: createViteServer } = await import(/* @vite-ignore */ vitePkg);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'custom',
@@ -2168,7 +2214,7 @@ async function startServer() {
     app.use('*', async (req, res, next) => {
       try {
         const url = req.originalUrl;
-        let template = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        let template = fs.readFileSync(path.resolve(CURRENT_DIR, 'index.html'), 'utf-8');
         template = await vite.transformIndexHtml(url, template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
       } catch (e) {
@@ -2176,9 +2222,9 @@ async function startServer() {
       }
     });
   } else {
-    app.use(express.static(path.resolve(__dirname, 'dist')));
+    app.use(express.static(path.resolve(CURRENT_DIR, 'dist')));
     app.use('*', (_req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist/index.html'));
+      res.sendFile(path.resolve(CURRENT_DIR, 'dist/index.html'));
     });
   }
 
@@ -2187,4 +2233,11 @@ async function startServer() {
   });
 }
 
-startServer();
+const entryArg = process.argv[1] || '';
+const isDirectServerRun = /(?:^|[/\\])server\.(?:ts|js|mjs|cjs)$/.test(entryArg);
+const isServerless = Boolean(
+  process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT
+);
+if (!isServerless && (isDirectServerRun || !entryArg)) {
+  startServer();
+}
