@@ -441,7 +441,7 @@ app.post('/api/prayers/:id/amen', (req, res) => {
     res.status(404).json({ error: 'Prayer request not found.' });
     return;
   }
-  item.amenCount += 1;
+  item.amenCount = (item.amenCount || 0) + 1;
   saveStore(store);
   res.json({ id: item.id, amenCount: item.amenCount });
 });
@@ -504,7 +504,7 @@ app.post('/api/sermons/:id/play', (req, res) => {
     res.status(404).json({ error: 'Sermon not found.' });
     return;
   }
-  sermon.plays += 1;
+  sermon.plays = (sermon.plays || 0) + 1;
   saveStore(store);
   res.json({ id: sermon.id, plays: sermon.plays });
 });
