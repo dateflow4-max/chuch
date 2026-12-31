@@ -2102,7 +2102,7 @@ app.patch('/api/admin/config', requireAdmin, (req, res) => {
           .filter((bl: { title: string }) => Boolean(bl.title))
       : cur.beliefs;
     const nextWords = Array.isArray(sc.heroWords)
-      ? sc.heroWords.slice(0, 10).map((w: any) => cleanText(w, 30)).filter(Boolean)
+      ? sc.heroWords.slice(0, 10).map((w: any) => cleanText(typeof w === 'string' ? w : (Array.isArray(w) ? w[0] : ''), 30)).filter(Boolean)
       : cur.heroWords;
     const nextPageLeads: Record<string, string> = { ...(cur.pageLeads || {}) };
     if (sc.pageLeads && typeof sc.pageLeads === 'object') {

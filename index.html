@@ -2316,15 +2316,19 @@ function applyHomeConfig(){
   if ($('#hero-suffix') && typeof sc.heroSuffix === 'string') $('#hero-suffix').textContent = sc.heroSuffix;
   if (Array.isArray(sc.heroWords) && sc.heroWords.length) {
     const palette = ['#e8590c', '#1971c2', '#d6254a', '#b87700', '#2b8a3e'];
-    window.__heroWords = sc.heroWords.map((w, i) => [w, palette[i % palette.length]]);
+    window.__heroWords = sc.heroWords.map((w, i) => {
+      const text = Array.isArray(w) ? w[0] : (typeof w === 'string' ? w : String(w));
+      const col = Array.isArray(w) && w[1] ? w[1] : palette[i % palette.length];
+      return [text, col];
+    });
   }
   const hwrap = $('#hero-bg-wrap');
   const hpic = $('#hero-bg-pic');
   const hmob = $('#hero-bg-mob');
   const hbg = $('#hero-bg-img');
   const hvid = $('#hero-bg-vid');
-  const safeBg = safeUrl(sc.heroBgImage !== undefined ? sc.heroBgImage : '/assets/hero_jesus_clouds.jpg');
-  if (hwrap) hwrap.style.display = safeBg ? 'block' : 'none';
+  const safeBg = safeUrl(sc.heroBgImage ? sc.heroBgImage : '/assets/hero_jesus_clouds.jpg');
+  if (hwrap) hwrap.style.display = 'block';
   if (safeBg && isVideoUrl(safeBg)) {
     if (hpic) hpic.style.display = 'none';
     if (hbg) { hbg.removeAttribute('src'); hbg.style.display = 'none'; }
@@ -2335,19 +2339,15 @@ function applyHomeConfig(){
     }
   } else {
     if (hvid) { hvid.pause(); hvid.removeAttribute('src'); hvid.style.display = 'none'; }
-    if (hpic) hpic.style.display = safeBg ? 'block' : 'none';
+    if (hpic) hpic.style.display = 'block';
     if (hmob) {
       const mobSrc = safeBg === '/assets/hero_jesus_clouds.jpg' ? '/assets/hero_jesus_clouds_mobile.jpg' : safeBg;
       if (mobSrc) hmob.setAttribute('srcset', mobSrc);
       else hmob.removeAttribute('srcset');
     }
     if (hbg) {
-      if (safeBg) {
-        if (hbg.getAttribute('src') !== safeBg) hbg.src = safeBg;
-        hbg.style.display = 'block';
-      } else {
-        hbg.removeAttribute('src'); hbg.style.display = 'none';
-      }
+      if (hbg.getAttribute('src') !== safeBg) hbg.src = safeBg;
+      hbg.style.display = 'block';
     }
   }
   if ($('#home-big') && sc.aboutParagraph) $('#home-big').textContent = sc.aboutParagraph;
@@ -3766,7 +3766,7 @@ async function renderAdminPage(keepTab){
                 heroTitle: sc.heroTitle || 'Ministry Church',
                 heroPrefix: sc.heroPrefix || 'A house built on',
                 heroSuffix: typeof sc.heroSuffix === 'string' ? sc.heroSuffix : ', open to everyone.',
-                heroWords: Array.isArray(sc.heroWords) && sc.heroWords.length ? sc.heroWords.join(', ') : 'faith, hope, love, prayer, family',
+                heroWords: Array.isArray(sc.heroWords) && sc.heroWords.length ? sc.heroWords.map(w => Array.isArray(w) ? w[0] : (typeof w === 'string' ? w : '')).filter(Boolean).join(', ') : 'faith, hope, love, prayer, family',
                 donateBtnLabel: sc.donateBtnLabel || 'Donate',
                 askBtnLabel: sc.askBtnLabel || 'Ask',
                 heroBgImage: sc.heroBgImage || ''
