@@ -30,18 +30,18 @@ export interface CurrencyMeta {
 }
 
 const PINNED_PRESETS: Record<string, number[]> = {
-  USD: [10, 25, 50, 100, 250],
-  UGX: [10000, 20000, 50000, 100000, 250000],
-  GBP: [10, 20, 40, 80, 200],
-  EUR: [10, 25, 50, 100, 250],
-  KES: [500, 1000, 2500, 5000, 10000],
-  TZS: [10000, 25000, 50000, 100000, 250000],
-  RWF: [5000, 10000, 25000, 50000, 100000],
-  NGN: [5000, 15000, 30000, 75000, 150000],
-  GHS: [50, 100, 250, 500, 1000],
-  ZAR: [100, 250, 500, 1000, 2500],
-  CAD: [15, 30, 65, 130, 300],
-  AUD: [15, 35, 75, 150, 350],
+  USD: [3, 5, 12, 25, 50, 125, 250, 1250, 2500],
+  UGX: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 5000000, 10000000],
+  GBP: [3, 5, 10, 20, 40, 100, 200, 1000, 2000],
+  EUR: [3, 5, 12, 25, 50, 120, 240, 1200, 2400],
+  KES: [500, 1000, 2500, 5000, 10000, 25000, 50000, 150000, 325000],
+  TZS: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 3500000, 7000000],
+  RWF: [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1800000, 3700000],
+  NGN: [5000, 10000, 20000, 40000, 80000, 200000, 400000, 2000000, 4000000],
+  GHS: [50, 100, 200, 400, 800, 2000, 4000, 20000, 40000],
+  ZAR: [60, 100, 220, 450, 900, 2250, 4500, 22500, 45000],
+  CAD: [4, 7, 17, 35, 70, 175, 350, 1750, 3500],
+  AUD: [5, 8, 18, 38, 75, 190, 380, 1900, 3800],
 };
 
 const ZERO_DECIMAL_CURRENCIES = new Set([
@@ -144,7 +144,7 @@ const COUNTRY_CODE_TO_CURRENCY: Record<string, string> = {
 };
 
 const FALLBACK_RATES_PER_USD: Record<string, number> = {
-  USD: 1, UGX: 3700, GBP: 0.79, EUR: 0.92, KES: 129, TZS: 2650, RWF: 1380,
+  USD: 1, UGX: 4331, GBP: 0.78, EUR: 0.94, KES: 130, TZS: 2800, RWF: 1484,
   NGN: 1550, GHS: 15.5, ZAR: 18.2, CAD: 1.38, AUD: 1.53, NZD: 1.67, INR: 84,
   JPY: 154, CNY: 7.25, AED: 3.67, SAR: 3.75, BRL: 5.8, MXN: 20.1, PHP: 58,
   CHF: 0.88, SEK: 10.6, NOK: 10.9, DKK: 6.9, SGD: 1.34, HKD: 7.78, EGP: 49,
@@ -190,7 +190,7 @@ export function buildCurrencyMeta(codeRaw: string, rates: Record<string, number>
   const rate = rates[code] || FALLBACK_RATES_PER_USD[code] || 1;
   let presets = PINNED_PRESETS[code];
   if (!presets) {
-    const usdSteps = [5, 15, 30, 60, 150];
+    const usdSteps = [3, 5, 12, 25, 50, 125, 250, 1250, 2500];
     const generated = usdSteps.map(u => niceRound(u * rate));
     const unique = Array.from(new Set(generated)).filter(n => n > 0);
     presets = unique.length >= 3 ? unique : usdSteps.map(u => Math.max(1, Math.round(u * rate)));
@@ -365,61 +365,76 @@ export async function createWhopPaymentIntent(
     }
   }
 
-  // 2) Automatic background USD checkout via WHOP_API_KEY + WHOP_COMPANY_ID (no pre-created products needed)
+  // 2) Auto-match the exact created Whop product/plan by price (USD or matching currency)
   if (apiKey && companyId) {
-    const title = `${config.name} — ${donation.fund}`.slice(0, 80);
-    const payloads = [
-      {
-        account_id: companyId,
-        redirect_url: returnUrl,
-        variant: {
-          title,
-          billing_type: 'one_time',
-          initial_price: amountUsd,
-          currency: 'usd',
-        },
-        metadata,
-      },
-      {
-        redirect_url: returnUrl,
-        plan: {
-          company_id: companyId,
-          title,
-          plan_type: 'one_time',
-          initial_price: amountUsd,
-          currency: 'usd',
-        },
-        metadata,
-      },
-    ];
-    for (const payload of payloads) {
-      try {
-        const resp = await fetch('https://api.whop.com/api/v1/checkout_configurations', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(8000),
-        });
-        if (resp.ok) {
-          const data = (await resp.json()) as { id?: string; purchase_url?: string; url?: string };
-          const checkoutUrl = data.purchase_url || data.url || null;
-          if (checkoutUrl) {
+    try {
+      const plansRes = await listWhopPlans(companyId);
+      const validPlans = (plansRes.plans || []).filter(p => p.amount > 0);
+      if (validPlans.length) {
+        const oneTimePlans = validPlans.filter(p => p.frequency === 'one-time');
+        const pool = oneTimePlans.length ? oneTimePlans : validPlans;
+        // First prefer an exact currency+amount match
+        let matched = pool.find(
+          p => p.currency === donation.currency && Math.abs(p.amount - donation.amount) < 0.01
+        );
+        // Otherwise pick the USD plan closest to the converted USD amount
+        if (!matched) {
+          const usdPool = pool.filter(p => p.currency === 'USD');
+          const candidates = usdPool.length ? usdPool : pool;
+          matched = candidates.slice().sort((a, b) => Math.abs(a.amount - amountUsd) - Math.abs(b.amount - amountUsd))[0];
+        }
+        if (matched) {
+          try {
+            const resp = await fetch('https://api.whop.com/api/v1/checkout_configurations', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                plan_id: matched.id,
+                redirect_url: returnUrl,
+                metadata,
+              }),
+              signal: AbortSignal.timeout(8000),
+            });
+            if (resp.ok) {
+              const data = (await resp.json()) as { id?: string; purchase_url?: string; url?: string };
+              const checkoutUrl = data.purchase_url || data.url || null;
+              if (checkoutUrl) {
+                return {
+                  provider: 'whop',
+                  providerRef: data.id || providerRef,
+                  mode: 'live',
+                  checkoutUrl,
+                  status: 'pending',
+                  instructions: `Redirecting to secure card checkout for ${donation.currency} ${donation.amount.toLocaleString()} (≈ $${matched.amount.toFixed(2)} ${matched.currency}).`,
+                };
+              }
+            }
+          } catch {
+            // Fall through to matched plan direct checkout URL below
+          }
+          if (matched.checkoutUrl && /^https?:\/\//i.test(matched.checkoutUrl)) {
+            const checkoutUrl = appendCheckoutParams(matched.checkoutUrl, {
+              redirect_url: returnUrl,
+              email: donation.donorEmail || '',
+              metadata_reference: donation.reference,
+              metadata_fund: donation.fund,
+            });
             return {
               provider: 'whop',
-              providerRef: data.id || providerRef,
+              providerRef: matched.id || providerRef,
               mode: 'live',
               checkoutUrl,
               status: 'pending',
-              instructions: `Redirecting to Whop Checkout for $${amountUsd.toFixed(2)} USD (${donation.currency} ${donation.amount.toLocaleString()}).`,
+              instructions: `Redirecting to secure card checkout for ${donation.currency} ${donation.amount.toLocaleString()} (≈ $${matched.amount.toFixed(2)} ${matched.currency}).`,
             };
           }
         }
-      } catch {
-        // Try fallback payload / direct link
       }
+    } catch {
+      // Fall through to fallback paths
     }
   }
 
@@ -515,23 +530,38 @@ export interface WhopPlanItem {
   checkoutUrl: string;
 }
 
-export async function listWhopPlans(): Promise<{
+let whopPlansCache: { cacheKey: string; fetchedAt: number; plans: WhopPlanItem[] } | null = null;
+const WHOP_PLANS_CACHE_TTL_MS = 60 * 1000;
+
+export async function listWhopPlans(companyIdOverride?: string): Promise<{
   ok: boolean;
   status: number;
   plans: WhopPlanItem[];
   message: string;
 }> {
-  const key = process.env.WHOP_API_KEY || '';
+  const key = (process.env.WHOP_API_KEY || '').trim();
+  const companyId = (companyIdOverride || process.env.WHOP_COMPANY_ID || '').trim();
   if (!key) {
     return {
       ok: false,
       status: 0,
       plans: [],
-      message: 'Add WHOP_API_KEY in Settings → Secrets to fetch your real Whop plans.',
+      message: 'WHOP_API_KEY is not set.',
+    };
+  }
+  const cacheKey = `${companyId}:${key.slice(-8)}`;
+  if (whopPlansCache && whopPlansCache.cacheKey === cacheKey && Date.now() - whopPlansCache.fetchedAt < WHOP_PLANS_CACHE_TTL_MS) {
+    return {
+      ok: true,
+      status: 200,
+      plans: whopPlansCache.plans,
+      message: `Loaded ${whopPlansCache.plans.length} plan(s) from Whop.`,
     };
   }
   try {
-    const resp = await fetch('https://api.whop.com/api/v1/plans?first=25', {
+    const qs = new URLSearchParams({ first: '100' });
+    if (companyId) qs.set('account_id', companyId);
+    const resp = await fetch(`https://api.whop.com/api/v1/plans?${qs.toString()}`, {
       method: 'GET',
       headers: { Authorization: `Bearer ${key}` },
       signal: AbortSignal.timeout(8000),
@@ -541,7 +571,7 @@ export async function listWhopPlans(): Promise<{
         ok: false,
         status: resp.status,
         plans: [],
-        message: `Whop API returned HTTP ${resp.status} when reading plans. Ensure your API key has plan read permission.`,
+        message: `Whop API returned HTTP ${resp.status} when reading plans.`,
       };
     }
     const json = (await resp.json()) as { data?: Array<Record<string, any>> };
@@ -566,13 +596,14 @@ export async function listWhopPlans(): Promise<{
         checkoutUrl,
       };
     }).filter(p => Boolean(p.id));
+    whopPlansCache = { cacheKey, fetchedAt: Date.now(), plans };
     return {
       ok: true,
       status: resp.status,
       plans,
       message: plans.length
         ? `Loaded ${plans.length} plan(s) from Whop.`
-        : 'Connected to Whop, but no plans were found yet. Create products/plans in Whop first.',
+        : 'Connected to Whop, but no plans were found yet.',
     };
   } catch (err: any) {
     return {

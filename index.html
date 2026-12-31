@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ministry Church</title>
-<meta name="description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ministry Church — Faith, Worship & Community</title>
+<meta name="description" content="A house built on faith, open to everyone. Experience worship, sermons, community prayer, and support.">
 <meta name="theme-color" content="#f3f2ef">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,13 +15,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ministry Church">
-<meta property="og:title" content="Ministry Church">
-<meta property="og:description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
-<meta property="og:image" content="/icon-512x512.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Ministry Church">
-<meta name="twitter:description" content="A house built on faith, open to everyone. Experience worship, sermons, community, and service.">
-<meta name="twitter:image" content="/icon-512x512.png">
+<meta property="og:title" content="Ministry Church — Faith, Worship & Community">
+<meta property="og:description" content="A house built on faith, open to everyone. Experience worship, sermons, community prayer, and support.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ministry Church — Faith, Worship & Community">
+<meta name="twitter:description" content="A house built on faith, open to everyone. Experience worship, sermons, community prayer, and support.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "name": "Ministry Church",
   "description": "A house built on faith, open to everyone. Experience worship, sermons, community, and service.",
   "logo": "/icon-512x512.png",
-  "image": "/icon-512x512.png"
+  "image": "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80"
 }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,8 +44,12 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{
+html,body{
   scroll-padding-top:calc(var(--hdr-h) + env(safe-area-inset-top,0px));
+  overflow-x:hidden;
+  width:100%;
+  max-width:100vw;
+  touch-action:manipulation;
 }
 *,*::before,*::after{
   box-sizing:inherit;
@@ -2541,19 +2545,19 @@ function wirePrayerForm(){
 // --- Compact Multi-Currency Capsule Donate Pop-up Modal (Zero scrolling, no email) ---
 const FALLBACK_FX = {
   base: 'USD',
-  rates: { USD: 1, UGX: 3700, GBP: 0.79, EUR: 0.92, KES: 129, TZS: 2650, RWF: 1380, NGN: 1550, ZAR: 18.2, CAD: 1.38, AUD: 1.53 },
+  rates: { USD: 1, UGX: 4331, GBP: 0.78, EUR: 0.94, KES: 130, TZS: 2800, RWF: 1484, NGN: 1550, ZAR: 18.2, CAD: 1.38, AUD: 1.53 },
   currencies: [
-    { code: 'USD', symbol: '$', name: 'US Dollar', presets: [10, 25, 50, 100, 250], decimals: 2 },
-    { code: 'UGX', symbol: 'UGX', name: 'Ugandan Shilling', presets: [10000, 20000, 50000, 100000, 250000], decimals: 0 },
-    { code: 'GBP', symbol: '£', name: 'British Pound', presets: [10, 20, 40, 80, 200], decimals: 2 },
-    { code: 'EUR', symbol: '€', name: 'Euro', presets: [10, 25, 50, 100, 250], decimals: 2 },
-    { code: 'KES', symbol: 'KES', name: 'Kenyan Shilling', presets: [500, 1000, 2500, 5000, 10000], decimals: 0 },
-    { code: 'TZS', symbol: 'TZS', name: 'Tanzanian Shilling', presets: [10000, 25000, 50000, 100000, 250000], decimals: 0 },
-    { code: 'RWF', symbol: 'RWF', name: 'Rwandan Franc', presets: [5000, 10000, 25000, 50000, 100000], decimals: 0 },
-    { code: 'NGN', symbol: '₦', name: 'Nigerian Naira', presets: [5000, 15000, 30000, 75000, 150000], decimals: 0 },
-    { code: 'ZAR', symbol: 'R', name: 'South African Rand', presets: [100, 250, 500, 1000, 2500], decimals: 0 },
-    { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar', presets: [15, 30, 65, 130, 300], decimals: 2 },
-    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', presets: [15, 35, 75, 150, 350], decimals: 2 }
+    { code: 'USD', symbol: '$', name: 'US Dollar', presets: [3, 5, 12, 25, 50, 125, 250, 1250, 2500], decimals: 2 },
+    { code: 'UGX', symbol: 'UGX', name: 'Ugandan Shilling', presets: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 5000000, 10000000], decimals: 0 },
+    { code: 'GBP', symbol: '£', name: 'British Pound', presets: [3, 5, 10, 20, 40, 100, 200, 1000, 2000], decimals: 2 },
+    { code: 'EUR', symbol: '€', name: 'Euro', presets: [3, 5, 12, 25, 50, 120, 240, 1200, 2400], decimals: 2 },
+    { code: 'KES', symbol: 'KES', name: 'Kenyan Shilling', presets: [500, 1000, 2500, 5000, 10000, 25000, 50000, 150000, 325000], decimals: 0 },
+    { code: 'TZS', symbol: 'TZS', name: 'Tanzanian Shilling', presets: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 3500000, 7000000], decimals: 0 },
+    { code: 'RWF', symbol: 'RWF', name: 'Rwandan Franc', presets: [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1800000, 3700000], decimals: 0 },
+    { code: 'NGN', symbol: '₦', name: 'Nigerian Naira', presets: [5000, 10000, 20000, 40000, 80000, 200000, 400000, 2000000, 4000000], decimals: 0 },
+    { code: 'ZAR', symbol: 'R', name: 'South African Rand', presets: [60, 100, 220, 450, 900, 2250, 4500, 22500, 45000], decimals: 0 },
+    { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar', presets: [4, 7, 17, 35, 70, 175, 350, 1750, 3500], decimals: 2 },
+    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', presets: [5, 8, 18, 38, 75, 190, 380, 1900, 3800], decimals: 2 }
   ]
 };
 let FX_DATA = FALLBACK_FX;
@@ -2951,7 +2955,7 @@ function renderThankYouPage(receipt){
     ) : '') +
     '<div class="social-row" style="margin-top:10px">' +
       (r.reference ? '<button type="button" class="btn" id="print-rec">Print receipt</button>' : '') +
-      '<a class="btn solid" href="#">Back to home</a>' +
+      '<button type="button" class="btn solid" id="back-home">Back to home</button>' +
     '</div>' +
     '<h3 style="margin:30px 0 12px">Stay connected with us</h3>' +
     '<div class="two-col">' +
@@ -2961,6 +2965,10 @@ function renderThankYouPage(receipt){
       '<a class="panel-box" href="#/p/contact#wa-groups-sec" style="text-decoration:none;margin:0"><strong style="display:block;color:var(--ink)">Join WhatsApp groups</strong><span style="color:var(--dim);font-size:14px">Receive weekly announcements and encouragement.</span></a>' +
     '</div>';
   if ($('#print-rec')) $('#print-rec').addEventListener('click', () => window.print());
+  if ($('#back-home')) $('#back-home').addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname);
+    route();
+  });
   confetti();
 }
 
@@ -3602,7 +3610,6 @@ async function renderAdminPage(keepTab){
         title: 'Site & Pages',
         items: [
           ['pages', 'Pages', draftPagesCnt ? draftPagesCnt + ' draft' : '', draftPagesCnt > 0],
-          ['tiers', 'Giving Tiers', (data.config.givingTiers || []).length, false],
           ['settings', 'Settings', '', false]
         ]
       },
@@ -4291,51 +4298,6 @@ async function renderAdminPage(keepTab){
               await refresh('pages');
             }
           });
-        }));
-      } else if (tab === 'tiers') {
-        const tiers = data.config.givingTiers || [];
-        const openTierModal = (curItem) => {
-          openAdminModal({
-            kicker: 'Giving tiers',
-            title: curItem ? 'Edit giving tier' : 'Add giving tier',
-            hasDraft: curItem?.status === 'draft',
-            bodyHtml:
-              '<form style="display:grid;gap:12px">' +
-                '<div class="two-col">' +
-                  '<label>Label<input name="label" required value="' + esc(curItem?.label || '') + '" placeholder="e.g. UGX 50,000"></label>' +
-                  '<label>Amount (number)<input name="amount" type="number" min="100" required value="' + esc(curItem?.amount || '') + '" placeholder="50000"></label>' +
-                  '<label>Currency<input name="currency" value="' + esc(curItem?.currency || data.config.currency || 'UGX') + '"></label>' +
-                  '<label>Frequency<select name="frequency"><option value="one-time"' + (curItem?.frequency !== 'monthly' ? ' selected' : '') + '>One-time</option><option value="monthly"' + (curItem?.frequency === 'monthly' ? ' selected' : '') + '>Monthly</option></select></label>' +
-                '</div>' +
-                '<label>Short description<input name="description" value="' + esc(curItem?.description || '') + '" placeholder="What this gift supports"></label>' +
-                '<label class="chk"><input type="checkbox" name="active"' + (!curItem || curItem.active !== false ? ' checked' : '') + '> Show on Donate page</label>' +
-              '</form>',
-            onSaveDraft: async (f) => {
-              const body = { label: f.elements.label.value.trim(), amount: Number(f.elements.amount.value), currency: f.elements.currency.value.trim().toUpperCase(), frequency: f.elements.frequency.value, description: f.elements.description.value.trim(), active: f.elements.active.checked, status: 'draft' };
-              if (curItem) await api('/api/admin/tiers/' + encodeURIComponent(curItem.id), { method: 'PATCH', auth: true, body });
-              else await api('/api/admin/tiers', { method: 'POST', auth: true, body });
-              await refresh('tiers');
-            },
-            onPublish: async (f) => {
-              const body = { label: f.elements.label.value.trim(), amount: Number(f.elements.amount.value), currency: f.elements.currency.value.trim().toUpperCase(), frequency: f.elements.frequency.value, description: f.elements.description.value.trim(), active: f.elements.active.checked, status: 'published' };
-              if (curItem) await api('/api/admin/tiers/' + encodeURIComponent(curItem.id), { method: 'PATCH', auth: true, body });
-              else await api('/api/admin/tiers', { method: 'POST', auth: true, body });
-              await refresh('tiers');
-            }
-          });
-        };
-        box.innerHTML =
-          '<div class="adm-bar"><h3>Giving Tiers</h3><button type="button" class="btn solid sm" id="tier-add">+ Add giving tier</button></div>' +
-          '<div class="admin-tbl">' + (tiers.length ? tiers.map(t =>
-            '<div class="admin-row"><div><strong>' + esc(t.label) + ' (' + esc(t.frequency) + ')' + (t.status === 'draft' ? ' <span class="adm-draft-tag">Draft</span>' : '') + (t.active === false ? ' <span class="badge-soft wait">Hidden</span>' : '') + '</strong>' +
-            '<small>' + esc(t.description || 'Preset giving amount') + '</small></div>' +
-            '<div class="admin-actions"><button type="button" class="btn sm tedit" data-id="' + esc(t.id) + '">Edit</button><button type="button" class="btn sm danger tdel" data-id="' + esc(t.id) + '">Remove</button></div></div>'
-          ).join('') : '<p style="color:var(--dim)">No giving tiers yet. Tap + Add giving tier to create one.</p>') + '</div>';
-        $('#tier-add').addEventListener('click', () => openTierModal(null));
-        box.querySelectorAll('.tedit').forEach(b => b.addEventListener('click', () => openTierModal(tiers.find(t => t.id === b.dataset.id))));
-        box.querySelectorAll('.tdel').forEach(b => b.addEventListener('click', async () => {
-          await api('/api/admin/tiers/' + encodeURIComponent(b.dataset.id), { method: 'DELETE', auth: true });
-          await refresh('tiers');
         }));
       } else if (tab === 'donations') {
         box.innerHTML = data.donations.length
